@@ -1,1 +1,221 @@
-LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgIFhUTiDigJQgVENTLWZvcm1hdCBtYWluIHNjcmlwdAogICBEZXZlbG9wZXJzLCBpbiBvcmRlcjoKICAgMSkgREFUQSAgIOKAlCBjbGllbnRzLCBzZXJ2aWNlcywgdmlkZW9zLCB0ZXN0aW1vbmlhbHMgKGVkaXQgaGVyZSkKICAgMikgUkVOREVSIOKAlCBidWlsZHMgdGhlIGdyaWRzL3NsaWRlcnMgZnJvbSBEQVRBCiAgIDMpIE1PVElPTiDigJQgc2VydmljZXMgc2xpZGVyLCBzaG93Y2FzZSBnbGlkZSwgZmxvd2NoYXJ0LCBwcm9ncmVzcwogICA0KSBGT1JNUyAg4oCUIGZ1bmN0aW9uYWwgZGVsaXZlcnkgdG8geHBsb3Jldm9zdG5AZ21haWwuY29tCiAgID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwoKLyogLS0tLS0tLS0tLSAxKSBEQVRBIChyZWFsIGNvbnRlbnQgb25seSkgLS0tLS0tLS0tLSAqLwovKiBDbGllbnRzOiBsb2dvICsgbmFtZSArIHJlZGlyZWN0IFVSTCBzdXBwbGllZCBieSB0aGUgdXNlciAoMjggTm92IDIwMjYpLgogICBSZWJlbE1lZGlhSFEgcmV1c2VzIHRoZSBYcGxvcmV2byBpbWFnZSDigJQgdGhhdCBpcyB3aGF0IHRoZSBsaXZlCiAgIHhwbG9yZXZvLnRlY2ggc2l0ZSBpdHNlbGYgZG9lczsgc3dhcCBpbiBSZWJlbCdzIG93biBsb2dvIHdoZW4gc3VwcGxpZWQuICovCmNvbnN0IENMSUVOVFMgPSBbCiAgeyBuYW1lOiJYcGxvcmV2byBQdnQgTHRkIiwgICAgICAgIGltZzoiYXNzZXRzL2NsaWVudHMveHBsb3Jldm8ud2VicCIsICAgdXJsOiJodHRwczovL3hwbG9yZXZvLnRlY2gvIiB9LAogIHsgbmFtZToiRS1DZWxsIE1FU1dDT0UsIFB1bmUiLCAgICBpbWc6ImFzc2V0cy9jbGllbnRzL2VjZWxsLndlYnAiLCAgICAgIHVybDoiaHR0cHM6Ly9lY2VsbG1lc3djb2UudmVyY2VsLmFwcC8iIH0sCiAgeyBuYW1lOiJEYXN2YW5kZSBUZWNobm9sb2dpZXMiLCAgIGltZzoiYXNzZXRzL2NsaWVudHMvZGFzdmFuZGUud2VicCIsICAgdXJsOiJodHRwczovL2pvYnMuZGFpcnlkaWN0aW9uYXJ5LmNvbS8iIH0sCiAgeyBuYW1lOiJHcmFtaW50ZWNoIEZvdW5kYXRpb24iLCAgaW1nOiJhc3NldHMvY2xpZW50cy9ncmFtaW50ZWNoLndlYnAiLCB1cmw6Imh0dHBzOi8vZ3JhbWludGVjaGZvdW5kYXRpb24ubmV0bGlmeS5hcHAvIiB9LAogIHsgbmFtZToiRGFpcnkgRGljdGlvbmFyaWVzIiwgICAgICBpbWc6ImFzc2V0cy9jbGllbnRzL2RhaXJ5LndlYnAiLCAgICAgIHVybDoiaHR0cHM6Ly9qb2JzLmRhaXJ5ZGljdGlvbmFyeS5jb20vIiB9LAogIHsgbmFtZToiTGVhcm5UZWNoIENvdW5zZWxsaW5nIiwgICBpbWc6ImFzc2V0cy9jbGllbnRzL2xlYXJudGVjaC53ZWJwIiwgIHVybDoiaHR0cHM6Ly9sZWFybnRlY2hjb3Vuc2VsbGluZy5uZXRsaWZ5LmFwcC8iIH0sCiAgeyBuYW1lOiJSZWJlbE1lZGlhSFEiLCAgICAgICAgICAgIGltZzoiYXNzZXRzL2NsaWVudHMvcmViZWwud2VicCIsICAgICB1cmw6Imh0dHBzOi8vcmViZWxtZWRpYWhxLm9ubGluZS8iIH0sCl07CgovKiBUaGUgbmluZSBkb21haW5zIChzZXJ2aWNlcyBzbGlkZXIpICovCmNvbnN0IFNFUlZJQ0VTID0gWwogIHsgbjoiMDEiLCB0OiJGdWxsLVN0YWNrIERldmVsb3BtZW50IiwgZDoiUHJvZHVjdGlvbi1ncmFkZSB3ZWIgYXBwcywgQVBJcywgYW5kIHBsYXRmb3JtcyBmb3IgcmVhbCBjbGllbnRzLiIsIHRhZ3M6WyJSZWFjdCIsIk5vZGUuanMiLCJOZXh0LmpzIiwiUG9zdGdyZVNRTCJdIH0sCiAgeyBuOiIwMiIsIHQ6Ik1vYmlsZSAmIEFwcCBEZXYiLCBkOiJDcm9zcy1wbGF0Zm9ybSBtb2JpbGUgc29sdXRpb25zIOKAlCBwcmFjdGljYWwsIHVzZXItZmlyc3QsIGRlcGxveWVkLiIsIHRhZ3M6WyJGbHV0dGVyIiwiUmVhY3QgTmF0aXZlIiwiaU9TIiwiQW5kcm9pZCJdIH0sCiAgeyBuOiIwMyIsIHQ6IkFJIC8gTUwgSW50ZWdyYXRpb24iLCBkOiJGcm9tIGNoYXRib3RzIHRvIGNvbXB1dGVyIHZpc2lvbiDigJQgaW50ZWxsaWdlbnQgc3lzdGVtcyB0aGF0IHdvcmsgaW4gcHJvZHVjdGlvbi4iLCB0YWdzOlsiUHl0aG9uIiwiVGVuc29yRmxvdyIsIkxMTXMiLCJPcGVuQ1YiXSB9LAogIHsgbjoiMDQiLCB0OiJDeWJlcnNlY3VyaXR5IiwgZDoiU2VjdXJpdHkgYXVkaXRzLCBwZW5ldHJhdGlvbiB0ZXN0aW5nLCBhbmQgaGFyZGVuZWQgYXJjaGl0ZWN0dXJlcy4iLCB0YWdzOlsiUGVuIFRlc3RpbmciLCJPV0FTUCIsIkNURiIsIkxpbnV4Il0gfSwKICB7IG46IjA1IiwgdDoiQ2xvdWQgJiBEZXZPcHMiLCBkOiJDSS9DRCBwaXBlbGluZXMsIGNvbnRhaW5lcml6YXRpb24sIGFuZCBzY2FsYWJsZSBpbmZyYXN0cnVjdHVyZS4iLCB0YWdzOlsiQVdTIiwiRG9ja2VyIiwiS3ViZXJuZXRlcyIsIkdIIEFjdGlvbnMiXSB9LAogIHsgbjoiMDYiLCB0OiJVSS9VWCAmIERlc2lnbiIsIGQ6IlJlc2VhcmNoLWJhY2tlZCwgcGl4ZWwtcGVyZmVjdCBpbnRlcmZhY2VzIHRoYXQgcHJvdG90eXBlLCB0ZXN0LCBhbmQgc2hpcC4iLCB0YWdzOlsiRmlnbWEiLCJEZXNpZ24gU3lzdGVtcyIsIlByb3RvdHlwaW5nIiwiVVggUmVzZWFyY2giXSB9LAogIHsgbjoiMDciLCB0OiJEaWdpdGFsIE1hcmtldGluZyIsIGQ6IkNhbXBhaWducyBhbmQgZ3Jvd3RoIGV4ZWN1dGlvbiB0aGF0IHR1cm4geW91ciB3ZWJzaXRlIGFuZCBjb250ZW50IGludG8gZW5xdWlyaWVzLiIsIHRhZ3M6WyJNZXRhIEFkcyIsIkxlYWQgR2VuZXJhdGlvbiIsIkZ1bm5lbHMiLCJBbmFseXRpY3MiXSB9LAogIHsgbjoiMDgiLCB0OiJBSSBDb250ZW50IENyZWF0aW9uIiwgZDoiQUktYXNzaXN0ZWQgdmlkZW8gYW5kIGNvbnRlbnQgcHJvZHVjdGlvbiDigJQgZXhwbGFpbmVycywgc2hvcnQtZm9ybSBzb2NpYWwgdmlkZW9zLCBicmFuZCBzdG9yeXRlbGxpbmcuIiwgdGFnczpbIkFJIFZpZGVvIiwiRXhwbGFpbmVycyIsIlNob3J0LUZvcm0iLCJCcmFuZCBDb250ZW50Il0gfSwKICB7IG46IjA5IiwgdDoiU29jaWFsIE1lZGlhIE1hbmFnZW1lbnQiLCBkOiJTdHJhdGVneSwgY29udGVudCBwbGFubmluZyBhbmQgZGF5LXRvLWRheSBtYW5hZ2VtZW50IG9mIHlvdXIgc29jaWFsIHByZXNlbmNlLiIsIHRhZ3M6WyJTdHJhdGVneSIsIkNvbnRlbnQgUGxhbm5pbmciLCJNYW5hZ2VtZW50IiwiQ2FtcGFpZ25zIl0gfSwKXTsKCi8qIE9ORSBzaG93Y2FzZTogYWxsIDE1IHZpZGVvcywgc3RvcmVkIExPQ0FMTFkgaW4gYXNzZXRzL3VnYy8uCiAgIFBvc3RlcnMgZm9yIHRoZSAxMCBEcml2ZS1zb3VyY2VkIHZpZGVvcyBhcmUgdGhlIERyaXZlJ3Mgb3duIHRodW1ibmFpbHMgKGFzc2V0cy9kcml2ZS8pLiAqLwpjb25zdCBWSURFT1MgPSBbCiAgWyJjbGllbnQtcmVlbC0xIiwiYXNzZXRzL2RyaXZlL2NsaWVudC1yZWVsLTEud2VicCIsIkNsaWVudCBBSSBSZWVsIDAxIiwiQnJhbmQgUmVlbCJdLAogIFsiY2xpZW50LXJlZWwtMiIsImFzc2V0cy9kcml2ZS9jbGllbnQtcmVlbC0yLndlYnAiLCJDbGllbnQgQUkgUmVlbCAwMiIsIkJyYW5kIFJlZWwiXSwKICBbImNsaWVudC1yZWVsLTMiLCJhc3NldHMvZHJpdmUvY2xpZW50LXJlZWwtMy53ZWJwIiwiQ2xpZW50IEFJIFJlZWwgMDMiLCJCcmFuZCBSZWVsIl0sCiAgWyJjbGllbnQtcmVlbC00IiwiYXNzZXRzL3VnYy9jbGllbnQtcmVlbC00LndlYnAiLCJDbGllbnQgQUkgUmVlbCAwNCIsIkJyYW5kIFJlZWwiXSwKICBbImNsaWVudC1yZWVsLTUiLCJhc3NldHMvZHJpdmUvY2xpZW50LXJlZWwtNS53ZWJwIiwiQW1vaGEgSGVyYmFscyDigJQgQUkgVUdDIFJlZWwgMDEiLCJVR0MgUmVlbCJdLAogIFsiY2xpZW50LXJlZWwtNiIsImFzc2V0cy91Z2MvY2xpZW50LXJlZWwtNi53ZWJwIiwiQW1vaGEgSGVyYmFscyDigJQgQUkgVUdDIFJlZWwgMDIiLCJVR0MgUmVlbCJdLAogIFsiY2xpZW50LXJlZWwtNyIsImFzc2V0cy9kcml2ZS9jbGllbnQtcmVlbC03LndlYnAiLCJWZXJpcGVlcnMg4oCUIEFJIFVHQyBSZWVsIiwiVUdDIFJlZWwiXSwKICBbImNsaWVudC1yZWVsLTgiLCJhc3NldHMvZHJpdmUvY2xpZW50LXJlZWwtOC53ZWJwIiwiQ2xpZW50IFVHQyBSZWVsIDA4IiwiVUdDIFJlZWwiXSwKICBbImFpLWZpbG0tMSIsImFzc2V0cy9kcml2ZS9haS1maWxtLTEud2VicCIsIk5lb24gSG9yaXpvbiIsIkNpbmVtYXRpYyJdLAogIFsiYWktZmlsbS0yIiwiYXNzZXRzL2RyaXZlL2FpLWZpbG0tMi53ZWJwIiwiU2lnbmFsIERyaWZ0IiwiQ29uY2VwdCJdLAogIFsiYWktZmlsbS0zIiwiYXNzZXRzL2RyaXZlL2FpLWZpbG0tMy53ZWJwIiwiQnJhbmQgUHVsc2UiLCJCcmFuZCBSZWVsIl0sCiAgWyJhaS1maWxtLTQiLCJhc3NldHMvZHJpdmUvYWktZmlsbS00LndlYnAiLCJNaWRuaWdodCBQcm90b2NvbCIsIkNpbmVtYXRpYyJdLAogIFsiYWktZmlsbS01IiwiYXNzZXRzL3VnYy9haS1maWxtLTUud2VicCIsIlNjcm9sbCBTdG9wcGVyIiwiU29jaWFsIEFkIl0sCiAgWyJhaS1maWxtLTYiLCJhc3NldHMvdWdjL2FpLWZpbG0tNi53ZWJwIiwiQ2hyb21lIERyZWFtcyIsIkNvbmNlcHQiXSwKICBbImFpLWZpbG0tNyIsImFzc2V0cy91Z2MvYWktZmlsbS03LndlYnAiLCJTaWduYWwgQmxvb20iLCJCcmFuZCBSZWVsIl0sCl07CgovKiBUZXN0aW1vbmlhbHM6IHZlcmJhdGltLCB3aXRoIHRoZSByb2xlIGxhYmVscyBwdWJsaXNoZWQgb24geHBsb3Jldm8udGVjaCAqLwpjb25zdCBURVNUSU1PTklBTFMgPSBbCiAgeyBpbWc6ImFzc2V0cy9jbGllbnRzL3hwbG9yZXZvLndlYnAiLCBuYW1lOiJYcGxvcmV2byBQdnQgTHRkIiwgcm9sZToiUGFydG5lciBPcmdhbml6YXRpb24iLCB0ZXh0OiJYVE4gWHBsb3Jldm9UZWNoIE5ldHdvcmsgaGFzIGJlZW4gaW5zdHJ1bWVudGFsIGluIHN0cmVuZ3RoZW5pbmcgdGhlIGRpZ2l0YWwgYW5kIGV4ZWN1dGlvbiBjYXBhYmlsaXRpZXMgb2YgWHBsb3Jldm8gaW5pdGlhdGl2ZXMuIFRoZWlyIHN0cnVjdHVyZWQgYXBwcm9hY2gsIHRlY2huaWNhbCBjbGFyaXR5LCBhbmQgY29tbWl0bWVudCB0byBxdWFsaXR5IGRlbGl2ZXJ5IHJlZmxlY3QgYSBzdHJvbmcgZm91bmRhdGlvbiBvZiBpbm5vdmF0aW9uIGFuZCBsZWFkZXJzaGlwLiIsIGJ5OiJUZWFtIFhwbG9yZXZvIiB9LAogIHsgaW1nOiJhc3NldHMvY2xpZW50cy9lY2VsbC53ZWJwIiwgbmFtZToiRS1DZWxsIE1FU1dDT0UsIFB1bmUiLCByb2xlOiJJbm5vdmF0aW9uIFBhcnRuZXIiLCB0ZXh0OiJYVE4gaGFzIHBsYXllZCBhIHZpdGFsIHJvbGUgaW4gc3VwcG9ydGluZyBvdXIgaW5ub3ZhdGlvbiBhbmQgZW50cmVwcmVuZXVyaWFsIGluaXRpYXRpdmVzLiBUaGVpciB0ZWNobmljYWwgZ3VpZGFuY2UsIHBsYXRmb3JtIHN0cnVjdHVyaW5nLCBhbmQgZXZlbnQgY29vcmRpbmF0aW9uIHN1cHBvcnQgYWRkZWQgc3Ryb25nIHZhbHVlIHRvIG91ciBlY29zeXN0ZW0uIFdlIGFwcHJlY2lhdGUgdGhlaXIgcHJvZmVzc2lvbmFsaXNtIGFuZCBzdHVkZW50LWRyaXZlbiBleGVjdXRpb24gbW9kZWwuIiwgYnk6IkUtQ2VsbCBDb29yZGluYXRpb24gVGVhbSwgTUVTV0NPRSBQdW5lIiB9LAogIHsgaW1nOiJhc3NldHMvY2xpZW50cy9kYXN2YW5kZS53ZWJwIiwgbmFtZToiRGFzdmFuZGUgVGVjaG5vbG9naWVzIiwgcm9sZToiVGVjaG5vbG9neSBDbGllbnQiLCB0ZXh0OiJXb3JraW5nIHdpdGggWFROIFhwbG9yZXZvVGVjaCBOZXR3b3JrIHdhcyBhIHNlYW1sZXNzIGV4cGVyaWVuY2UuIFRoZWlyIHRlYW0gZGVtb25zdHJhdGVkIHN0cm9uZyB0ZWNobmljYWwgZXhwZXJ0aXNlLCBzdHJ1Y3R1cmVkIGV4ZWN1dGlvbiwgYW5kIGNsZWFyIGNvbW11bmljYXRpb24gdGhyb3VnaG91dCB0aGUgcHJvamVjdCBsaWZlY3ljbGUuIFRoZSBkZWxpdmVyeSB3YXMgdGltZWx5IGFuZCBhbGlnbmVkIHBlcmZlY3RseSB3aXRoIG91ciBidXNpbmVzcyByZXF1aXJlbWVudHMuIiwgYnk6IlRlYW0gRGFzdmFuZGUgVGVjaG5vbG9naWVzIiB9LAogIHsgaW1nOiJhc3NldHMvY2xpZW50cy9ncmFtaW50ZWNoLndlYnAiLCBuYW1lOiJHcmFtaW50ZWNoIEZvdW5kYXRpb24iLCByb2xlOiJOb24tUHJvZml0IENsaWVudCIsIHRleHQ6IlRoZSBYVE4gdGVhbSBkZWxpdmVyZWQgYSBzdHJ1Y3R1cmVkIGFuZCBpbXBhY3RmdWwgZGlnaXRhbCBwcmVzZW5jZSBmb3Igb3VyIG9yZ2FuaXphdGlvbi4gVGhlaXIgYXBwcm9hY2ggY29tYmluZWQgdGVjaG5vbG9neSB3aXRoIGNsYXJpdHksIGVuc3VyaW5nIG91ciBtaXNzaW9uIGFuZCBhY3Rpdml0aWVzIHdlcmUgZWZmZWN0aXZlbHkgcmVwcmVzZW50ZWQgb25saW5lLiBUaGVpciBzdXBwb3J0IGFuZCBleGVjdXRpb24gc3RhbmRhcmRzIHdlcmUgY29tbWVuZGFibGUuIiwgYnk6IkdyYW1pbnRlY2ggRm91bmRhdGlvbiBUZWFtIiB9LAogIHsgaW1nOiJhc3NldHMvY2xpZW50cy9kYWlyeS53ZWJwIiwgbmFtZToiRGFpcnkgRGljdGlvbmFyaWVzIiwgcm9sZToiUGxhdGZvcm0gQ2xpZW50IiwgdGV4dDoiWFROIHByb3ZpZGVkIHVzIHdpdGggYSBjbGVhbiwgd2VsbC1zdHJ1Y3R1cmVkLCBhbmQgcGVyZm9ybWFuY2UtZHJpdmVuIGRpZ2l0YWwgc29sdXRpb24uIFRoZWlyIHVuZGVyc3RhbmRpbmcgb2YgdXNlciBleHBlcmllbmNlIGFuZCBiYWNrZW5kIGFyY2hpdGVjdHVyZSBoZWxwZWQgdXMgc3RyZWFtbGluZSBvdXIgcGxhdGZvcm0gZWZmZWN0aXZlbHkuIFRoZSB0ZWFtIHdhcyByZXNwb25zaXZlLCBkZXRhaWwtb3JpZW50ZWQsIGFuZCBmb2N1c2VkIG9uIGxvbmctdGVybSBzY2FsYWJpbGl0eS4iLCBieToiTWFuYWdlbWVudCwgRGFpcnkgRGljdGlvbmFyaWVzIiB9LAogIHsgaW1nOiJhc3NldHMvY2xpZW50cy9sZWFybnRlY2gud2VicCIsIG5hbWU6IkxlYXJuVGVjaCBDb3Vuc2VsbGluZyIsIHJvbGU6IkVkVGVjaCBDbGllbnQiLCB0ZXh0OiJYVE4gdW5kZXJzdG9vZCBvdXIgb3BlcmF0aW9uYWwgbmVlZHMgYW5kIHRyYW5zZm9ybWVkIHRoZW0gaW50byBhIHByYWN0aWNhbCwgdXNlci1mcmllbmRseSBkaWdpdGFsIHNvbHV0aW9uLiBUaGVpciBhYmlsaXR5IHRvIGFsaWduIHRlY2hub2xvZ3kgd2l0aCBlZHVjYXRpb25hbCBjb25zdWx0aW5nIHJlcXVpcmVtZW50cyBtYWRlIHRoZSBjb2xsYWJvcmF0aW9uIGhpZ2hseSBwcm9kdWN0aXZlLiBXZSBsb29rIGZvcndhcmQgdG8gY29udGludWVkIGFzc29jaWF0aW9uLiIsIGJ5OiJMZWFyblRlY2ggQ291bnNlbGxpbmciIH0sCiAgeyBpbWc6ImFzc2V0cy9jbGllbnRzL3JlYmVsLndlYnAiLCBuYW1lOiJSZWJlbE1lZGlhSFEiLCByb2xlOiJNZWRpYSAmIE1hcmtldGluZyBDbGllbnQiLCB0ZXh0OiJXb3JraW5nIHdpdGggWHBsb3Jldm8gVGVjaCBOZXR3b3JrIChYVE4pIHdhcyBhIHNlYW1sZXNzIGV4cGVyaWVuY2UuIFRoZWlyIHRlYW0gdW5kZXJzdG9vZCBvdXIgdmlzaW9uLCBkZWxpdmVyZWQgYSBtb2Rlcm4gYW5kIHJlc3BvbnNpdmUgd2Vic2l0ZSwgYW5kIG1haW50YWluZWQgY2xlYXIgY29tbXVuaWNhdGlvbiB0aHJvdWdob3V0IHRoZSBwcm9qZWN0LiBXZSBoaWdobHkgcmVjb21tZW5kIFhUTiBmb3Igc3RhcnR1cHMgbG9va2luZyBmb3IgcmVsaWFibGUgdGVjaG5vbG9neSBwYXJ0bmVycy4iLCBieToiVGVhbSBSZWJlbE1lZGlhSFEiIH0sCl07CgovKiAtLS0tLS0tLS0tIDIpIFJFTkRFUiAtLS0tLS0tLS0tICovCmNvbnN0IGNsaWVudENhcmQgPSBjID0+IGA8YSBocmVmPSIke2MudXJsfSIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiIGFyaWEtbGFiZWw9IiR7Yy5uYW1lfSB3ZWJzaXRlIj48aW1nIGxvYWRpbmc9ImxhenkiIGRlY29kaW5nPSJhc3luYyIgc3JjPSIke2MuaW1nfSIgYWx0PSIke2MubmFtZX0gbG9nbyI+PHNwYW4+JHtjLm5hbWV9PC9zcGFuPjwvYT5gOwovKiAiT3VyIENsaWVudHMiIHJlbmRlcnMgT05DRSDigJQgaW4gdGhlIGJhbmQgYXQgdGhlIHRvcCBvZiB0aGUgcGFnZS4gKi8KZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImNsaWVudHNSb3ciKS5pbm5lckhUTUwgPSBDTElFTlRTLm1hcChjbGllbnRDYXJkKS5qb2luKCIiKTsKCmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJzdmNUcmFjayIpLmlubmVySFRNTCA9IFNFUlZJQ0VTLm1hcChzID0+CiAgYDxhcnRpY2xlIGNsYXNzPSJzdmMtY2FyZCI+PHNwYW4gY2xhc3M9ImNlbGwtbnVtIj4ke3Mubn08L3NwYW4+PGgzPiR7cy50fTwvaDM+PHA+JHtzLmR9PC9wPjxkaXYgY2xhc3M9InRhZ3MiPiR7cy50YWdzLm1hcCh0PT5gPGk+JHt0fTwvaT5gKS5qb2luKCIiKX08L2Rpdj48L2FydGljbGU+YCkuam9pbigiIik7CgovKiBTaG93Y2FzZTogY2FyZHMgYXJlIGR1cGxpY2F0ZWQgb25jZSBieSB0aGUgZ2xpZGUgZW5naW5lIGZvciBhIHNlYW1sZXNzIGxvb3AuCiAgIEVhY2ggdmlkZW8gaGFzIFRXTyBzb3VyY2VzOiB0aGUgbG9jYWwgZmlsZSBmaXJzdCAoZmFzdCwgc2VsZi1ob3N0ZWQpLCB0aGVuIHRoZQogICBvcmlnaW5hbCBob3N0ZWQgY29weSBvbiBoYXJzaHUtZ3JhcGhpY3MubmV0bGlmeS5hcHAg4oCUIHNvIGEgZGVwbG95bWVudCB0aGF0IGlzCiAgIG1pc3NpbmcgdGhlIGxvY2FsIE1QNHMgKGUuZy4gc3RyYWlnaHQgZnJvbSB0aGUgR2l0SHViIHJlcG8sIHdoaWNoIGNhbm5vdCBob2xkCiAgIHRoZW0gdmlhIHRoZSBBUEkpIHN0aWxsIHBsYXlzIGV2ZXJ5IHZpZGVvLiAqLwpjb25zdCBob3N0ZWRTcmMgPSBmID0+IGYuc3RhcnRzV2l0aCgiY2xpZW50LXJlZWwiKQogID8gYGh0dHBzOi8vaGFyc2h1LWdyYXBoaWNzLm5ldGxpZnkuYXBwL2NsaWVudC1yZWVscy8ke2Z9Lm1wNGAKICA6IGBodHRwczovL2hhcnNodS1ncmFwaGljcy5uZXRsaWZ5LmFwcC9maWxtcy8ke2Z9Lm1wNGA7CmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJzaG93Y2FzZVRyYWNrIikuaW5uZXJIVE1MID0gVklERU9TLm1hcCgoW2YscCx0LGNdKSA9PgogIGA8ZmlndXJlPjx2aWRlbyBjb250cm9scyBwcmVsb2FkPSJub25lIiBwb3N0ZXI9IiR7cH0iPjxzb3VyY2Ugc3JjPSJhc3NldHMvdWdjLyR7Zn0ubXA0IiB0eXBlPSJ2aWRlby9tcDQiPjxzb3VyY2Ugc3JjPSIke2hvc3RlZFNyYyhmKX0iIHR5cGU9InZpZGVvL21wNCI+PC92aWRlbz48ZmlnY2FwdGlvbj48c3Ryb25nPiR7dH08L3N0cm9uZz48c3Bhbj4ke2N9PC9zcGFuPjwvZmlnY2FwdGlvbj48L2ZpZ3VyZT5gKS5qb2luKCIiKTsKCmNvbnN0IHRTdGFnZSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJ0U3RhZ2UiKTsKdFN0YWdlLmlubmVySFRNTCA9IFRFU1RJTU9OSUFMUy5tYXAoKHgsaSkgPT4KICBgPGFydGljbGUgY2xhc3M9InQtc2xpZGUgJHtpPT09MD8ib24iOiIifSI+PGltZyBsb2FkaW5nPSJsYXp5IiBzcmM9IiR7eC5pbWd9IiBhbHQ9IiR7eC5uYW1lfSBsb2dvIj48YmxvY2txdW90ZT7igJwke3gudGV4dH3igJ08L2Jsb2NrcXVvdGU+PHNtYWxsPiR7eC5uYW1lfSDigJQgJHt4LnJvbGV9IOKAoiAke3guYnl9PC9zbWFsbD48L2FydGljbGU+YCkuam9pbigiIik7CgovKiAtLS0tLS0tLS0tIDMpIE1PVElPTiAtLS0tLS0tLS0tICovCmNvbnN0IHJlZHVjZWQgPSBtYXRjaE1lZGlhKCIocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKSIpLm1hdGNoZXM7CgovKiBNb2JpbGUgbWVudSAqLwpjb25zdCBuYXYgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgibWFpbk5hdiIpLCB0b2dnbGUgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgibmF2VG9nZ2xlIik7CnRvZ2dsZS5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsICgpID0+IHsgY29uc3Qgb3BlbiA9IG5hdi5jbGFzc0xpc3QudG9nZ2xlKCJvcGVuIik7IHRvZ2dsZS5zZXRBdHRyaWJ1dGUoImFyaWEtZXhwYW5kZWQiLCBvcGVuKTsgfSk7Cm5hdi5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGUgPT4geyBpZiAoZS50YXJnZXQudGFnTmFtZSA9PT0gIkEiKSBuYXYuY2xhc3NMaXN0LnJlbW92ZSgib3BlbiIpOyB9KTsKCi8qIFNjcm9sbCBwcm9ncmVzcyBiYXIgKi8KYWRkRXZlbnRMaXN0ZW5lcigic2Nyb2xsIiwgKCkgPT4gewogIGNvbnN0IG1heCA9IGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5zY3JvbGxIZWlnaHQgLSBpbm5lckhlaWdodDsKICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic2Nyb2xsLXByb2dyZXNzIikuc3R5bGUud2lkdGggPSAobWF4ID4gMCA/IChzY3JvbGxZIC8gbWF4KSAqIDEwMCA6IDApICsgIiUiOwp9LCB7IHBhc3NpdmU6dHJ1ZSB9KTsKCi8qIFNlcnZpY2VzIHNsaWRlcjogYXV0by1hZHZhbmNlcywgYXJyb3dzICsgZG90cywgcGF1c2VzIG9uIGhvdmVyL2ZvY3VzICovCihmdW5jdGlvbigpewogIGNvbnN0IHRyYWNrID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoInN2Y1RyYWNrIiksIGRvdHMgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic3ZjRG90cyIpOwogIGNvbnN0IHBlclZpZXcgPSAoKSA9PiBpbm5lcldpZHRoIDw9IDYwMCA/IDEgOiBpbm5lcldpZHRoIDw9IDkwMCA/IDIgOiAzOwogIGNvbnN0IHBhZ2VzID0gKCkgPT4gTWF0aC5jZWlsKFNFUlZJQ0VTLmxlbmd0aCAvIHBlclZpZXcoKSk7CiAgbGV0IHBhZ2UgPSAwLCB0aW1lcjsKICBmdW5jdGlvbiByZW5kZXJEb3RzKCl7IGRvdHMuaW5uZXJIVE1MID0gQXJyYXkuZnJvbSh7bGVuZ3RoOnBhZ2VzKCl9LChfLGkpPT5gPGJ1dHRvbiBhcmlhLWxhYmVsPSJTZXJ2aWNlcyBwYWdlICR7aSsxfSIgY2xhc3M9IiR7aT09PXBhZ2U/Im9uIjoiIn0iPjwvYnV0dG9uPmApLmpvaW4oIiIpOwogICAgZG90cy5xdWVyeVNlbGVjdG9yQWxsKCJidXR0b24iKS5mb3JFYWNoKChiLGkpPT5iLm9uY2xpY2s9KCk9PmdvKGkpKTsgfQogIGZ1bmN0aW9uIGdvKGkpeyBwYWdlID0gKGkgKyBwYWdlcygpKSAlIHBhZ2VzKCk7CiAgICB0cmFjay5zdHlsZS50cmFuc2Zvcm0gPSBgdHJhbnNsYXRlWCgtJHtwYWdlICogMTAwfSUpYDsgcmVuZGVyRG90cygpOyB9CiAgZnVuY3Rpb24gYXV0bygpeyBpZiAoIXJlZHVjZWQpIHRpbWVyID0gc2V0SW50ZXJ2YWwoKCk9PmdvKHBhZ2UrMSksIDM2MDApOyB9CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoInN2Y05leHQiKS5vbmNsaWNrID0gKCkgPT4gZ28ocGFnZSsxKTsKICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic3ZjUHJldiIpLm9uY2xpY2sgPSAoKSA9PiBnbyhwYWdlLTEpOwogIHRyYWNrLmFkZEV2ZW50TGlzdGVuZXIoIm1vdXNlZW50ZXIiLCAoKT0+Y2xlYXJJbnRlcnZhbCh0aW1lcikpOwogIHRyYWNrLmFkZEV2ZW50TGlzdGVuZXIoIm1vdXNlbGVhdmUiLCBhdXRvKTsKICBhZGRFdmVudExpc3RlbmVyKCJyZXNpemUiLCAoKT0+Z28oMCkpOwogIGdvKDApOyBhdXRvKCk7Cn0pKCk7CgovKiBTaG93Y2FzZSBnbGlkZTogZ2VudGxlIGNvbnRpbnVvdXMgbGVmdC10by1yaWdodCBkcmlmdCwgc2VhbWxlc3MgbG9vcC4KICAgUGF1c2VzIG9uIGhvdmVyL2ZvY3VzL3RvdWNoOyBvbmx5IG9uZSB2aWRlbyBwbGF5cyBhdCBhIHRpbWUuICovCihmdW5jdGlvbigpewogIGNvbnN0IHRyYWNrID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoInNob3djYXNlVHJhY2siKTsKICB0cmFjay5pbm5lckhUTUwgKz0gdHJhY2suaW5uZXJIVE1MLnJlcGxhY2VBbGwoIjx2aWRlbyIsICc8dmlkZW8gdGFiaW5kZXg9Ii0xIiBhcmlhLWhpZGRlbj0idHJ1ZSIgZGF0YS1jbG9uZT0iMSInKTsgLy8gc2VhbWxlc3Mgc2Vjb25kIGhhbGYKICBpZiAocmVkdWNlZCkgcmV0dXJuOwogIGxldCB4ID0gMCwgcGF1c2VkID0gZmFsc2U7CiAgY29uc3QgaGFsZiA9ICgpID0+IHRyYWNrLnNjcm9sbFdpZHRoIC8gMjsKICB0cmFjay5hZGRFdmVudExpc3RlbmVyKCJtb3VzZWVudGVyIiwgKCk9PnBhdXNlZD10cnVlKTsKICB0cmFjay5hZGRFdmVudExpc3RlbmVyKCJtb3VzZWxlYXZlIiwgKCk9PnBhdXNlZD1mYWxzZSk7CiAgdHJhY2suYWRkRXZlbnRMaXN0ZW5lcigidG91Y2hzdGFydCIsICgpPT5wYXVzZWQ9dHJ1ZSwgeyBwYXNzaXZlOnRydWUgfSk7CiAgdHJhY2suYWRkRXZlbnRMaXN0ZW5lcigiZm9jdXNpbiIsICAoKT0+cGF1c2VkPXRydWUpOwogIHRyYWNrLmFkZEV2ZW50TGlzdGVuZXIoImZvY3Vzb3V0IiwgKCk9PnBhdXNlZD1mYWxzZSk7CiAgKGZ1bmN0aW9uIHN0ZXAoKXsgaWYgKCFwYXVzZWQpIHsgeCAtPSAwLjQ1OyBpZiAoLXggPj0gaGFsZigpKSB4ID0gMDsgdHJhY2suc3R5bGUudHJhbnNmb3JtID0gYHRyYW5zbGF0ZVgoJHt4fXB4KWA7IH0gcmVxdWVzdEFuaW1hdGlvbkZyYW1lKHN0ZXApOyB9KSgpOwogIHRyYWNrLmFkZEV2ZW50TGlzdGVuZXIoInBsYXkiLCBlID0+IHRyYWNrLnF1ZXJ5U2VsZWN0b3JBbGwoInZpZGVvIikuZm9yRWFjaCh2ID0+IHsgaWYgKHYgIT09IGUudGFyZ2V0KSB2LnBhdXNlKCk7IH0pLCB0cnVlKTsKfSkoKTsKCi8qIEZsb3djaGFydDogc3RlcHMgbGlnaHQgdXAgaW4gdHVybiwgcHJvZ3Jlc3MgbGluZSBmaWxscyB3aXRoIHRoZW0gKi8KKGZ1bmN0aW9uKCl7CiAgY29uc3Qgc3RlcHMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCIuZmxvdy1zdGVwIiksIGZpbGwgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZmxvd0ZpbGwiKTsKICBsZXQgaSA9IDA7CiAgZnVuY3Rpb24gdGljaygpeyBzdGVwcy5mb3JFYWNoKChzLGspPT5zLmNsYXNzTGlzdC50b2dnbGUoIm9uIiwgayA8PSBpKSk7CiAgICBmaWxsLnN0eWxlLndpZHRoID0gKChpICsgMSkgLyBzdGVwcy5sZW5ndGgpICogMTAwICsgIiUiOyBpID0gKGkgKyAxKSAlIHN0ZXBzLmxlbmd0aDsgfQogIHRpY2soKTsgaWYgKCFyZWR1Y2VkKSBzZXRJbnRlcnZhbCh0aWNrLCAyMTAwKTsKfSkoKTsKCi8qIFRlc3RpbW9uaWFsIHNsaWRlciAqLwooZnVuY3Rpb24oKXsKICBjb25zdCBzbGlkZXMgPSAoKSA9PiB0U3RhZ2UucXVlcnlTZWxlY3RvckFsbCgiLnQtc2xpZGUiKTsgbGV0IGN1ciA9IDA7CiAgZnVuY3Rpb24gc2hvdyhpKXsgc2xpZGVzKCkuZm9yRWFjaChzPT5zLmNsYXNzTGlzdC5yZW1vdmUoIm9uIikpOyBjdXIgPSAoaSArIHNsaWRlcygpLmxlbmd0aCkgJSBzbGlkZXMoKS5sZW5ndGg7CiAgICBzbGlkZXMoKVtjdXJdLmNsYXNzTGlzdC5hZGQoIm9uIik7IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJ0Q291bnQiKS50ZXh0Q29udGVudCA9IGAke2N1cisxfSAvICR7c2xpZGVzKCkubGVuZ3RofWA7IH0KICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgidE5leHQiKS5vbmNsaWNrID0gKCkgPT4gc2hvdyhjdXIrMSk7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoInRQcmV2Iikub25jbGljayA9ICgpID0+IHNob3coY3VyLTEpOwogIHNob3coMCk7IHNldEludGVydmFsKCgpPT5zaG93KGN1cisxKSwgNjAwMCk7Cn0pKCk7CgovKiAtLS0tLS0tLS0tIDQpIEZPUk1TIOKAlCBmdW5jdGlvbmFsIGRlbGl2ZXJ5IHRvIHhwbG9yZXZvc3RuQGdtYWlsLmNvbSAtLS0tLS0tLS0tCiAgIFJvdXRlOiBGb3JtU3VibWl0IEFKQVggZW5kcG9pbnQuIE9ORS1USU1FIG93bmVyIHN0ZXA6IHRoZSBmaXJzdCBzdWJtaXNzaW9uCiAgIHRyaWdnZXJzIGFuIGFjdGl2YXRpb24gZW1haWwgdG8geHBsb3Jldm9zdG5AZ21haWwuY29tIOKAlCBjbGljayAiQWN0aXZhdGUiCiAgIG9uY2UgYW5kIGV2ZXJ5IGxhdGVyIGVucXVpcnkgZGVsaXZlcnMgYXV0b21hdGljYWxseS4gT24gYW55IGZhaWx1cmUgd2UKICAgZmFsbCBiYWNrIHRvIHRoZSB2aXNpdG9yJ3MgbWFpbCBhcHAgcHJlLWFkZHJlc3NlZCB0byB0aGUgc2FtZSBpbmJveC4gKi8KYXN5bmMgZnVuY3Rpb24gZGVsaXZlckVucXVpcnkocGF5bG9hZCl7CiAgY29uc3QgcmVzID0gYXdhaXQgZmV0Y2goImh0dHBzOi8vZm9ybXN1Ym1pdC5jby9hamF4L3hwbG9yZXZvc3RuQGdtYWlsLmNvbSIsIHsKICAgIG1ldGhvZDoiUE9TVCIsIGhlYWRlcnM6eyAiQ29udGVudC1UeXBlIjoiYXBwbGljYXRpb24vanNvbiIsICJBY2NlcHQiOiJhcHBsaWNhdGlvbi9qc29uIiB9LAogICAgYm9keTogSlNPTi5zdHJpbmdpZnkoeyBfc3ViamVjdDoiTmV3IEVucXVpcnkg4oCUIFhUTiBXZWJzaXRlIiwgX3RlbXBsYXRlOiJ0YWJsZSIsIC4uLnBheWxvYWQgfSkKICB9KTsKICBpZiAoIXJlcy5vaykgdGhyb3cgbmV3IEVycm9yKCJkZWxpdmVyeSBmYWlsZWQiKTsKfQpmdW5jdGlvbiBtYWlsdG9GYWxsYmFjayhwYXlsb2FkKXsKICBjb25zdCBib2R5ID0gZW5jb2RlVVJJQ29tcG9uZW50KE9iamVjdC5lbnRyaWVzKHBheWxvYWQpLm1hcCgoW2ssdl0pPT5gJHtrfTogJHt2fWApLmpvaW4oIlxuIikpOwogIGxvY2F0aW9uLmhyZWYgPSBgbWFpbHRvOnhwbG9yZXZvc3RuQGdtYWlsLmNvbT9zdWJqZWN0PSR7ZW5jb2RlVVJJQ29tcG9uZW50KCJOZXcgRW5xdWlyeSDigJQgWFROIFdlYnNpdGUiKX0mYm9keT0ke2JvZHl9YDsKfQoKLyogU3RhcnQgYSBQcm9qZWN0IC8gY29uc3VsdGF0aW9uIGZvcm0gKi8KZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImNvbnN1bHRGb3JtIikuYWRkRXZlbnRMaXN0ZW5lcigic3VibWl0IiwgYXN5bmMgZSA9PiB7CiAgZS5wcmV2ZW50RGVmYXVsdCgpOwogIGNvbnN0IGZvcm0gPSBlLnRhcmdldCwgZGF0YSA9IE9iamVjdC5mcm9tRW50cmllcyhuZXcgRm9ybURhdGEoZm9ybSkuZW50cmllcygpKTsKICBjb25zdCBidG4gPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic3VibWl0QnRuIiksIGVyciA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJmb3JtRXJyb3IiKTsKICBidG4uZGlzYWJsZWQgPSB0cnVlOyBidG4udGV4dENvbnRlbnQgPSAiU2VuZGluZyB5b3VyIGVucXVpcnnigKYiOyBlcnIuaGlkZGVuID0gdHJ1ZTsKICB0cnkgewogICAgYXdhaXQgZGVsaXZlckVucXVpcnkoeyBfcmVwbHl0bzogZGF0YS5lbWFpbCwgLi4uZGF0YSB9KTsKICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJzdWNjZXNzU3VtbWFyeSIpLnRleHRDb250ZW50ID0KICAgICAgYFJlY2VpdmVkOiAke2RhdGEubmFtZX0g4oCiICR7ZGF0YS5lbWFpbH0g4oCiICR7ZGF0YS5zZXJ2aWNlfSR7ZGF0YS5idWRnZXQgPyAiIOKAoiBCdWRnZXQ6ICIgKyBkYXRhLmJ1ZGdldCA6ICIifSDigJQgd2Ugd2lsbCByZXBseSBzaG9ydGx5LmA7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZm9ybUZpZWxkcyIpLmhpZGRlbiA9IHRydWU7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgiZm9ybVN1Y2Nlc3MiKS5oaWRkZW4gPSBmYWxzZTsKICAgIGZvcm0ucmVzZXQoKTsKICB9IGNhdGNoKF8pIHsgbWFpbHRvRmFsbGJhY2soZGF0YSk7IH0KICBidG4uZGlzYWJsZWQgPSBmYWxzZTsgYnRuLnRleHRDb250ZW50ID0gIlJlcXVlc3QgQ29uc3VsdGF0aW9uIjsKfSk7CmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJhZ2FpbkJ0biIpLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgKCkgPT4gewogIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJmb3JtU3VjY2VzcyIpLmhpZGRlbiA9IHRydWU7CiAgZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImZvcm1GaWVsZHMiKS5oaWRkZW4gPSBmYWxzZTsKfSk7CgovKiBCZSB0aGUgUGFydG5lciBmb3JtIOKAlCBTQU1FIGRlbGl2ZXJ5IHJvdXRlIHRvIHhwbG9yZXZvc3RuQGdtYWlsLmNvbSwKICAgc3ViamVjdCAiTmV3IFBhcnRuZXIgQXBwbGljYXRpb24g4oCUIFhUTiBXZWJzaXRlIiAoQ0FQIC8gVGVjaCAvIFNhbGVzIC8gU2VydmljZSBQcm92aWRlcikuICovCmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJwYXJ0bmVyRm9ybSIpLmFkZEV2ZW50TGlzdGVuZXIoInN1Ym1pdCIsIGFzeW5jIGUgPT4gewogIGUucHJldmVudERlZmF1bHQoKTsKICBjb25zdCBmb3JtID0gZS50YXJnZXQsIGRhdGEgPSBPYmplY3QuZnJvbUVudHJpZXMobmV3IEZvcm1EYXRhKGZvcm0pLmVudHJpZXMoKSk7CiAgY29uc3QgYnRuID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoInBhcnRuZXJCdG4iKTsKICBidG4uZGlzYWJsZWQgPSB0cnVlOyBidG4udGV4dENvbnRlbnQgPSAiU2VuZGluZyB5b3VyIGFwcGxpY2F0aW9u4oCmIjsKICB0cnkgewogICAgYXdhaXQgZGVsaXZlckVucXVpcnkoeyBfc3ViamVjdDoiTmV3IFBhcnRuZXIgQXBwbGljYXRpb24g4oCUIFhUTiBXZWJzaXRlIiwgX3JlcGx5dG86IGRhdGEuZW1haWwsIC4uLmRhdGEgfSk7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgicGFydG5lckZpZWxkcyIpLmhpZGRlbiA9IHRydWU7CiAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgicGFydG5lclN1Y2Nlc3MiKS5oaWRkZW4gPSBmYWxzZTsKICAgIGZvcm0ucmVzZXQoKTsKICB9IGNhdGNoKF8pIHsgbWFpbHRvRmFsbGJhY2soZGF0YSk7IH0KICBidG4uZGlzYWJsZWQgPSBmYWxzZTsgYnRuLnRleHRDb250ZW50ID0gIkFwcGx5IHRvIEJlIGEgUGFydG5lciI7Cn0pOwoKLyogQUkgU3VpdGUgZWFybHkgc2lnbi11cCAoc2FtZSBkZWxpdmVyeSByb3V0ZSkgKi8KZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoImFpRm9ybSIpLmFkZEV2ZW50TGlzdGVuZXIoInN1Ym1pdCIsIGFzeW5jIGUgPT4gewogIGUucHJldmVudERlZmF1bHQoKTsKICBjb25zdCBlbWFpbCA9IG5ldyBGb3JtRGF0YShlLnRhcmdldCkuZ2V0KCJlbWFpbCIpOwogIHRyeSB7IGF3YWl0IGRlbGl2ZXJFbnF1aXJ5KHsgX3N1YmplY3Q6IkFJIFN1aXRlIEVhcmx5IFNpZ24tVXAg4oCUIFhUTiBXZWJzaXRlIiwgZW1haWwgfSk7IH0KICBjYXRjaChfKSB7IG1haWx0b0ZhbGxiYWNrKHsgZW1haWwgfSk7IHJldHVybjsgfQogIGUudGFyZ2V0LmhpZGRlbiA9IHRydWU7IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJhaU5vdGUiKS5oaWRkZW4gPSBmYWxzZTsKfSk7Cg==
+/* ============================================================
+   XTN — TCS-format main script
+   Developers, in order:
+   1) DATA   — clients, services, videos, testimonials (edit here)
+   2) RENDER — builds the grids/sliders from DATA
+   3) MOTION — services slider, showcase glide, flowchart, progress
+   4) FORMS  — functional delivery to xplorevostn@gmail.com
+   ============================================================ */
+
+/* ---------- 1) DATA (real content only) ---------- */
+/* Clients: logo + name + redirect URL supplied by the user (28 Nov 2026).
+   RebelMediaHQ reuses the Xplorevo image — that is what the live
+   xplorevo.tech site itself does; swap in Rebel's own logo when supplied. */
+const CLIENTS = [
+  { name:"Xplorevo Pvt Ltd",        img:"assets/clients/xplorevo.webp",   url:"https://xplorevo.tech/" },
+  { name:"E-Cell MESWCOE, Pune",    img:"assets/clients/ecell.webp",      url:"https://ecellmeswcoe.vercel.app/" },
+  { name:"Dasvande Technologies",   img:"assets/clients/dasvande.webp",   url:"https://jobs.dairydictionary.com/" },
+  { name:"Gramintech Foundation",  img:"assets/clients/gramintech.webp", url:"https://gramintechfoundation.netlify.app/" },
+  { name:"Dairy Dictionaries",      img:"assets/clients/dairy.webp",      url:"https://jobs.dairydictionary.com/" },
+  { name:"LearnTech Counselling",   img:"assets/clients/learntech.webp",  url:"https://learntechcounselling.netlify.app/" },
+  { name:"RebelMediaHQ",            img:"assets/clients/rebel.webp",     url:"https://rebelmediahq.online/" },
+];
+
+/* The nine domains (services slider) */
+const SERVICES = [
+  { n:"01", t:"Full-Stack Development", d:"Production-grade web apps, APIs, and platforms for real clients.", tags:["React","Node.js","Next.js","PostgreSQL"] },
+  { n:"02", t:"Mobile & App Dev", d:"Cross-platform mobile solutions — practical, user-first, deployed.", tags:["Flutter","React Native","iOS","Android"] },
+  { n:"03", t:"AI / ML Integration", d:"From chatbots to computer vision — intelligent systems that work in production.", tags:["Python","TensorFlow","LLMs","OpenCV"] },
+  { n:"04", t:"Cybersecurity", d:"Security audits, penetration testing, and hardened architectures.", tags:["Pen Testing","OWASP","CTF","Linux"] },
+  { n:"05", t:"Cloud & DevOps", d:"CI/CD pipelines, containerization, and scalable infrastructure.", tags:["AWS","Docker","Kubernetes","GH Actions"] },
+  { n:"06", t:"UI/UX & Design", d:"Research-backed, pixel-perfect interfaces that prototype, test, and ship.", tags:["Figma","Design Systems","Prototyping","UX Research"] },
+  { n:"07", t:"Digital Marketing", d:"Campaigns and growth execution that turn your website and content into enquiries.", tags:["Meta Ads","Lead Generation","Funnels","Analytics"] },
+  { n:"08", t:"AI Content Creation", d:"AI-assisted video and content production — explainers, short-form social videos, brand storytelling.", tags:["AI Video","Explainers","Short-Form","Brand Content"] },
+  { n:"09", t:"Social Media Management", d:"Strategy, content planning and day-to-day management of your social presence.", tags:["Strategy","Content Planning","Management","Campaigns"] },
+];
+
+/* ONE showcase: all 15 videos, stored LOCALLY in assets/ugc/.
+   Posters for the 10 Drive-sourced videos are the Drive's own thumbnails (assets/drive/). */
+const VIDEOS = [
+  ["client-reel-1","assets/drive/client-reel-1.webp","Client AI Reel 01","Brand Reel"],
+  ["client-reel-2","assets/drive/client-reel-2.webp","Client AI Reel 02","Brand Reel"],
+  ["client-reel-3","assets/drive/client-reel-3.webp","Client AI Reel 03","Brand Reel"],
+  ["client-reel-4","assets/ugc/client-reel-4.webp","Client AI Reel 04","Brand Reel"],
+  ["client-reel-5","assets/drive/client-reel-5.webp","Amoha Herbals — AI UGC Reel 01","UGC Reel"],
+  ["client-reel-6","assets/ugc/client-reel-6.webp","Amoha Herbals — AI UGC Reel 02","UGC Reel"],
+  ["client-reel-7","assets/drive/client-reel-7.webp","Veripeers — AI UGC Reel","UGC Reel"],
+  ["client-reel-8","assets/drive/client-reel-8.webp","Client UGC Reel 08","UGC Reel"],
+  ["ai-film-1","assets/drive/ai-film-1.webp","Neon Horizon","Cinematic"],
+  ["ai-film-2","assets/drive/ai-film-2.webp","Signal Drift","Concept"],
+  ["ai-film-3","assets/drive/ai-film-3.webp","Brand Pulse","Brand Reel"],
+  ["ai-film-4","assets/drive/ai-film-4.webp","Midnight Protocol","Cinematic"],
+  ["ai-film-5","assets/ugc/ai-film-5.webp","Scroll Stopper","Social Ad"],
+  ["ai-film-6","assets/ugc/ai-film-6.webp","Chrome Dreams","Concept"],
+  ["ai-film-7","assets/ugc/ai-film-7.webp","Signal Bloom","Brand Reel"],
+];
+
+/* Testimonials: verbatim, with the role labels published on xplorevo.tech */
+const TESTIMONIALS = [
+  { img:"assets/clients/xplorevo.webp", name:"Xplorevo Pvt Ltd", role:"Partner Organization", text:"XTN XplorevoTech Network has been instrumental in strengthening the digital and execution capabilities of Xplorevo initiatives. Their structured approach, technical clarity, and commitment to quality delivery reflect a strong foundation of innovation and leadership.", by:"Team Xplorevo" },
+  { img:"assets/clients/ecell.webp", name:"E-Cell MESWCOE, Pune", role:"Innovation Partner", text:"XTN has played a vital role in supporting our innovation and entrepreneurial initiatives. Their technical guidance, platform structuring, and event coordination support added strong value to our ecosystem. We appreciate their professionalism and student-driven execution model.", by:"E-Cell Coordination Team, MESWCOE Pune" },
+  { img:"assets/clients/dasvande.webp", name:"Dasvande Technologies", role:"Technology Client", text:"Working with XTN XplorevoTech Network was a seamless experience. Their team demonstrated strong technical expertise, structured execution, and clear communication throughout the project lifecycle. The delivery was timely and aligned perfectly with our business requirements.", by:"Team Dasvande Technologies" },
+  { img:"assets/clients/gramintech.webp", name:"Gramintech Foundation", role:"Non-Profit Client", text:"The XTN team delivered a structured and impactful digital presence for our organization. Their approach combined technology with clarity, ensuring our mission and activities were effectively represented online. Their support and execution standards were commendable.", by:"Gramintech Foundation Team" },
+  { img:"assets/clients/dairy.webp", name:"Dairy Dictionaries", role:"Platform Client", text:"XTN provided us with a clean, well-structured, and performance-driven digital solution. Their understanding of user experience and backend architecture helped us streamline our platform effectively. The team was responsive, detail-oriented, and focused on long-term scalability.", by:"Management, Dairy Dictionaries" },
+  { img:"assets/clients/learntech.webp", name:"LearnTech Counselling", role:"EdTech Client", text:"XTN understood our operational needs and transformed them into a practical, user-friendly digital solution. Their ability to align technology with educational consulting requirements made the collaboration highly productive. We look forward to continued association.", by:"LearnTech Counselling" },
+  { img:"assets/clients/rebel.webp", name:"RebelMediaHQ", role:"Media & Marketing Client", text:"Working with Xplorevo Tech Network (XTN) was a seamless experience. Their team understood our vision, delivered a modern and responsive website, and maintained clear communication throughout the project. We highly recommend XTN for startups looking for reliable technology partners.", by:"Team RebelMediaHQ" },
+];
+
+/* ---------- 2) RENDER ---------- */
+const clientCard = c => `<a href="${c.url}" target="_blank" rel="noopener" aria-label="${c.name} website"><img loading="lazy" decoding="async" src="${c.img}" alt="${c.name} logo"><span>${c.name}</span></a>`;
+/* "Our Clients" renders ONCE — in the band at the top of the page. */
+document.getElementById("clientsRow").innerHTML = CLIENTS.map(clientCard).join("");
+
+document.getElementById("svcTrack").innerHTML = SERVICES.map(s =>
+  `<article class="svc-card"><span class="cell-num">${s.n}</span><h3>${s.t}</h3><p>${s.d}</p><div class="tags">${s.tags.map(t=>`<i>${t}</i>`).join("")}</div></article>`).join("");
+
+/* Showcase: cards are duplicated once by the glide engine for a seamless loop.
+   Each video has TWO sources: the local file first (fast, self-hosted), then the
+   original hosted copy on harshu-graphics.netlify.app — so a deployment that is
+   missing the local MP4s (e.g. straight from the GitHub repo, which cannot hold
+   them via the API) still plays every video. */
+const hostedSrc = f => f.startsWith("client-reel")
+  ? `https://harshu-graphics.netlify.app/client-reels/${f}.mp4`
+  : `https://harshu-graphics.netlify.app/films/${f}.mp4`;
+document.getElementById("showcaseTrack").innerHTML = VIDEOS.map(([f,p,t,c]) =>
+  `<figure><video controls preload="none" poster="${p}"><source src="assets/ugc/${f}.mp4" type="video/mp4"><source src="${hostedSrc(f)}" type="video/mp4"></video><figcaption><strong>${t}</strong><span>${c}</span></figcaption></figure>`).join("");
+
+const tStage = document.getElementById("tStage");
+tStage.innerHTML = TESTIMONIALS.map((x,i) =>
+  `<article class="t-slide ${i===0?"on":""}"><img loading="lazy" src="${x.img}" alt="${x.name} logo"><blockquote>“${x.text}”</blockquote><small>${x.name} — ${x.role} • ${x.by}</small></article>`).join("");
+
+/* ---------- 3) MOTION ---------- */
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Mobile menu */
+const nav = document.getElementById("mainNav"), toggle = document.getElementById("navToggle");
+toggle.addEventListener("click", () => { const open = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", open); });
+nav.addEventListener("click", e => { if (e.target.tagName === "A") nav.classList.remove("open"); });
+
+/* Scroll progress bar */
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById("scroll-progress").style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+}, { passive:true });
+
+/* Services slider: auto-advances, arrows + dots, pauses on hover/focus */
+(function(){
+  const track = document.getElementById("svcTrack"), dots = document.getElementById("svcDots");
+  const perView = () => innerWidth <= 600 ? 1 : innerWidth <= 900 ? 2 : 3;
+  const pages = () => Math.ceil(SERVICES.length / perView());
+  let page = 0, timer;
+  function renderDots(){ dots.innerHTML = Array.from({length:pages()},(_,i)=>`<button aria-label="Services page ${i+1}" class="${i===page?"on":""}"></button>`).join("");
+    dots.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>go(i)); }
+  function go(i){ page = (i + pages()) % pages();
+    track.style.transform = `translateX(-${page * 100}%)`; renderDots(); }
+  function auto(){ if (!reduced) timer = setInterval(()=>go(page+1), 3600); }
+  document.getElementById("svcNext").onclick = () => go(page+1);
+  document.getElementById("svcPrev").onclick = () => go(page-1);
+  track.addEventListener("mouseenter", ()=>clearInterval(timer));
+  track.addEventListener("mouseleave", auto);
+  addEventListener("resize", ()=>go(0));
+  go(0); auto();
+})();
+
+/* Showcase glide: gentle continuous left-to-right drift, seamless loop.
+   Pauses on hover/focus/touch; only one video plays at a time. */
+(function(){
+  const track = document.getElementById("showcaseTrack");
+  track.innerHTML += track.innerHTML.replaceAll("<video", '<video tabindex="-1" aria-hidden="true" data-clone="1"'); // seamless second half
+  if (reduced) return;
+  let x = 0, paused = false;
+  const half = () => track.scrollWidth / 2;
+  track.addEventListener("mouseenter", ()=>paused=true);
+  track.addEventListener("mouseleave", ()=>paused=false);
+  track.addEventListener("touchstart", ()=>paused=true, { passive:true });
+  track.addEventListener("focusin",  ()=>paused=true);
+  track.addEventListener("focusout", ()=>paused=false);
+  (function step(){ if (!paused) { x -= 0.45; if (-x >= half()) x = 0; track.style.transform = `translateX(${x}px)`; } requestAnimationFrame(step); })();
+  track.addEventListener("play", e => track.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); }), true);
+})();
+
+/* Flowchart: steps light up in turn, progress line fills with them */
+(function(){
+  const steps = document.querySelectorAll(".flow-step"), fill = document.getElementById("flowFill");
+  let i = 0;
+  function tick(){ steps.forEach((s,k)=>s.classList.toggle("on", k <= i));
+    fill.style.width = ((i + 1) / steps.length) * 100 + "%"; i = (i + 1) % steps.length; }
+  tick(); if (!reduced) setInterval(tick, 2100);
+})();
+
+/* Testimonial slider */
+(function(){
+  const slides = () => tStage.querySelectorAll(".t-slide"); let cur = 0;
+  function show(i){ slides().forEach(s=>s.classList.remove("on")); cur = (i + slides().length) % slides().length;
+    slides()[cur].classList.add("on"); document.getElementById("tCount").textContent = `${cur+1} / ${slides().length}`; }
+  document.getElementById("tNext").onclick = () => show(cur+1);
+  document.getElementById("tPrev").onclick = () => show(cur-1);
+  show(0); setInterval(()=>show(cur+1), 6000);
+})();
+
+/* ---------- 4) FORMS — functional delivery to xplorevostn@gmail.com ----------
+   Route: FormSubmit AJAX endpoint. ONE-TIME owner step: the first submission
+   triggers an activation email to xplorevostn@gmail.com — click "Activate"
+   once and every later enquiry delivers automatically. On any failure we
+   fall back to the visitor's mail app pre-addressed to the same inbox. */
+async function deliverEnquiry(payload){
+  const res = await fetch("https://formsubmit.co/ajax/xplorevostn@gmail.com", {
+    method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+    body: JSON.stringify({ _subject:"New Enquiry — XTN Website", _template:"table", ...payload })
+  });
+  if (!res.ok) throw new Error("delivery failed");
+}
+function mailtoFallback(payload){
+  const body = encodeURIComponent(Object.entries(payload).map(([k,v])=>`${k}: ${v}`).join("\n"));
+  location.href = `mailto:xplorevostn@gmail.com?subject=${encodeURIComponent("New Enquiry — XTN Website")}&body=${body}`;
+}
+
+/* Start a Project / consultation form */
+document.getElementById("consultForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, data = Object.fromEntries(new FormData(form).entries());
+  const btn = document.getElementById("submitBtn"), err = document.getElementById("formError");
+  btn.disabled = true; btn.textContent = "Sending your enquiry…"; err.hidden = true;
+  try {
+    await deliverEnquiry({ _replyto: data.email, ...data });
+    document.getElementById("successSummary").textContent =
+      `Received: ${data.name} • ${data.email} • ${data.service}${data.budget ? " • Budget: " + data.budget : ""} — we will reply shortly.`;
+    document.getElementById("formFields").hidden = true;
+    document.getElementById("formSuccess").hidden = false;
+    form.reset();
+  } catch(_) { mailtoFallback(data); }
+  btn.disabled = false; btn.textContent = "Request Consultation";
+});
+document.getElementById("againBtn").addEventListener("click", () => {
+  document.getElementById("formSuccess").hidden = true;
+  document.getElementById("formFields").hidden = false;
+});
+
+/* Be the Partner form — SAME delivery route to xplorevostn@gmail.com,
+   subject "New Partner Application — XTN Website" (CAP / Tech / Sales / Service Provider). */
+document.getElementById("partnerForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, data = Object.fromEntries(new FormData(form).entries());
+  const btn = document.getElementById("partnerBtn");
+  btn.disabled = true; btn.textContent = "Sending your application…";
+  try {
+    await deliverEnquiry({ _subject:"New Partner Application — XTN Website", _replyto: data.email, ...data });
+    document.getElementById("partnerFields").hidden = true;
+    document.getElementById("partnerSuccess").hidden = false;
+    form.reset();
+  } catch(_) { mailtoFallback(data); }
+  btn.disabled = false; btn.textContent = "Apply to Be a Partner";
+});
+
+/* AI Suite early sign-up (same delivery route) */
+document.getElementById("aiForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = new FormData(e.target).get("email");
+  try { await deliverEnquiry({ _subject:"AI Suite Early Sign-Up — XTN Website", email }); }
+  catch(_) { mailtoFallback({ email }); return; }
+  e.target.hidden = true; document.getElementById("aiNote").hidden = false;
+});

@@ -178,6 +178,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <p><a href="https://xplorevo.tech" target="_blank" rel="noopener">xplorevo.tech</a></p>
   </div>
 </footer>
+<script src="js/img-fix.js"></script>
 <script>
 const nav=document.getElementById("mainNav"),toggle=document.getElementById("navToggle");
 toggle.addEventListener("click",()=>{const o=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",o);});
