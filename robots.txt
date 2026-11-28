@@ -1,0 +1,4 @@
+# XTN robots — allow all crawlers, point them at the sitemap
+User-agent: *
+Allow: /
+Sitemap: https://xplorevo.tech/sitemap.xml

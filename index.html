@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  XTN — Xplorevo Tech Network | FINAL Website (TCS-format)
+  Powered by Xplorevo Private Limited | https://xplorevo.tech
+  ------------------------------------------------------------
+  THIS IS THE CODEBASE FOR THE CURRENT PREVIEW DESIGN:
+  professional enterprise layout modelled on tcs.com / ibm.com —
+  black header, logo only, brightened video hero, sliding service
+  domains, animated 6-step flowchart, ONE gliding UGC showcase,
+  clickable client redirects, functional enquiry form.
+  Pure HTML + CSS + Vanilla JS. No build step. Deploy: Netlify
+  (see README-NETLIFY.md). Every section is commented.
+  Content: real data from xplorevo.tech + the user's Drive folder.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XTN — Xplorevo Tech Network | Engineering the Next Generation of Digital Products</title>
+<meta name="description" content="XTN delivers web platforms, AI systems, mobile apps, cybersecurity, cloud and growth services. Nine domains. One network. Build, launch and grow. Powered by Xplorevo Private Limited.">
+<link rel="icon" href="assets/logo.webp">
+<!-- Preload the hero video so it starts without delay -->
+<link rel="preload" as="video" href="assets/team-bg.mp4" type="video/mp4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="scroll-progress"></div>
+
+<!-- ================= HEADER — logo only, no text (user's request) ================= -->
+<header class="site-header">
+  <a href="#top" class="logo-link" aria-label="XTN — home"><img src="assets/xtn-logo-dark.webp" alt="XTN logo"></a>
+  <button id="navToggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#clients">Clients</a>
+    <a href="team.html">Team</a>
+    <a href="ai-updates.html">AI Updates</a>
+    <a href="#partner">Partner</a>
+    <a href="#careers">Careers</a>
+    <a href="#contact" class="nav-cta">Start a Project</a>
+  </nav>
+</header>
+
+<!-- ================= HERO — the user's blue particle-wave video =================
+     Load-speed setup: the file is the web-optimised encode (720p, 1.6 MB,
+     faststart moov-first) so playback starts immediately; the poster frame
+     shows instantly while the video streams in. preload="auto" + the
+     <link rel="preload"> in team.html's pattern is mirrored in <head> below. -->
+<section class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp">
+    <source src="assets/team-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <p class="kicker">Xplorevo Tech Network — Powered by Xplorevo Private Limited</p>
+    <h1>Engineering scalable digital solutions for the next generation</h1>
+    <p class="hero-lead">XTN delivers high-performance web platforms, AI-powered systems and scalable digital products — with execution precision and structured project management.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#contact">Start a Project</a>
+      <a class="btn btn-outline" href="#services">Explore Services</a>
+      <a class="btn btn-outline" href="ai-updates.html">AI Updates — Daily News</a>
+    </div>
+    <p class="hero-line"><strong>Nine domains. One network.</strong> Build, launch and grow.</p>
+  </div>
+</section>
+
+<!-- ================= OUR CLIENTS — every logo redirects to the client's site ================= -->
+<section class="clients-band" id="clients-top">
+  <p class="band-label">Our Clients</p>
+  <div class="clients-row" id="clientsRow"><!-- rendered by js/main.js from CLIENTS --></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section">
+  <div class="section-head"><p class="kicker dark">Governance &amp; Precision</p><h2>A structured tech execution network</h2></div>
+  <p class="lead-text">XTN (Xplorevo Tech Network) is a performance-driven technology execution network structured to deliver scalable digital products across industries. We combine modern tech stacks, agile workflows and structured governance to ensure consistent delivery quality.</p>
+  <div class="hairline-grid cols-3">
+    <div class="cell"><span class="cell-num">01 / Process</span><h3>Structured Execution</h3><p>Defined processes, standardized sprint milestones, and continuous automated quality control.</p></div>
+    <div class="cell"><span class="cell-num">02 / Talent</span><h3>Performance-Driven Teams</h3><p>Vetted developers selected and continuously evaluated based on benchmarked delivery capability.</p></div>
+    <div class="cell"><span class="cell-num">03 / Architecture</span><h3>Scalable Delivery</h3><p>High-availability cloud platforms engineered to scale seamlessly with your growing user base.</p></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES — sliding carousel of the nine domains ================= -->
+<section class="section alt" id="services">
+  <div class="section-head"><p class="kicker dark">What We Build</p><h2>Nine domains. One network. Build, launch and grow.</h2></div>
+  <div class="svc-slider">
+    <button class="svc-arrow" id="svcPrev" aria-label="Previous services">←</button>
+    <div class="svc-viewport"><div class="svc-track" id="svcTrack"><!-- rendered by js/main.js from SERVICES --></div></div>
+    <button class="svc-arrow" id="svcNext" aria-label="Next services">→</button>
+  </div>
+  <div class="svc-dots" id="svcDots"></div>
+</section>
+
+<!-- ================= WHY XTN + COMPARISON ================= -->
+<section class="section">
+  <div class="section-head"><p class="kicker dark">Why Trust XTN</p><h2>Execution discipline, with innovation speed</h2></div>
+  <div class="hairline-grid cols-3">
+    <div class="cell"><h3>Structured Project Management</h3><p>Clear milestones, defined scope, and disciplined execution.</p></div>
+    <div class="cell"><h3>Modern Tech Stack</h3><p>React, Next.js, Node, cloud platforms, and AI integrations.</p></div>
+    <div class="cell"><h3>Transparent Communication</h3><p>Regular updates and predictable delivery.</p></div>
+    <div class="cell"><h3>Performance Optimization</h3><p>Speed, SEO, security, and scalability built-in.</p></div>
+    <div class="cell"><h3>Long-Term Scalability</h3><p>Systems designed to grow with your business.</p></div>
+    <div class="cell"><h3>Lean Execution Model</h3><p>Lower overhead, higher efficiency.</p></div>
+  </div>
+  <div class="hairline-grid cols-2 compare">
+    <div class="cell muted-cell"><h3>Traditional agencies</h3><ul><li>High overhead costs</li><li>Slow communication cycles</li><li>Rigid development process</li><li>Expensive long-term contracts</li></ul></div>
+    <div class="cell accent-cell"><h3>The XTN advantage</h3><ul><li>Lean execution structure</li><li>Fast response cycles</li><li>Agile sprint model</li><li>Flexible scalable engagement</li></ul></div>
+  </div>
+</section>
+
+<!-- ================= PROCESS — animated flowchart, six steps ================= -->
+<section class="section dark-band has-video" id="process">
+  <!-- Technical background video on dark bands (same brightened loop, kept subtle under an overlay) -->
+  <video class="band-video" autoplay muted loop playsinline aria-hidden="true"><source src="assets/bg-loop.mp4" type="video/mp4"></video>
+  <div class="band-content">
+  <div class="section-head"><p class="kicker">How We Work</p><h2>From first call to long-term scale — in six steps</h2></div>
+  <!-- Animated flowchart: the progress line fills and each step lights up in turn (js/main.js initFlow). -->
+  <div class="flow" id="flow">
+    <div class="flow-line"><i id="flowFill"></i></div>
+    <div class="flow-step"><span>1</span><h3>Discovery</h3><p>Your business, goals, users, requirements, constraints and budget.</p></div>
+    <div class="flow-step"><span>2</span><h3>Solution Planning</h3><p>Right stack, architecture, features, integrations and milestones.</p></div>
+    <div class="flow-step"><span>3</span><h3>Development</h3><p>We build your website, app, product or automation workflow in sprints.</p></div>
+    <div class="flow-step"><span>4</span><h3>Testing &amp; Security</h3><p>Functionality, integrations, issues and security considerations reviewed.</p></div>
+    <div class="flow-step"><span>5</span><h3>Deployment</h3><p>Launched on the agreed hosting / cloud environment, fully configured.</p></div>
+    <div class="flow-step"><span>6</span><h3>Scale &amp; Support</h3><p>Maintenance, revisions and future improvements as you grow.</p></div>
+  </div>
+  <p class="lead-text center">Engagements: fixed-price projects • monthly retainers • hybrid • strategic collaborations</p>
+  </div>
+</section>
+
+<!-- ================= ONE SHOWCASE — gliding left-to-right, all 15 videos, local files ================= -->
+<section class="section" id="showcase">
+  <div class="section-head"><p class="kicker dark">UGC &amp; AI Video Showcase</p><h2>Client reels &amp; UGC, straight from our Drive</h2></div>
+  <p class="lead-text">AI UGC, brand reels and films produced by our network for clients in India and internationally. The strip glides on its own — hover or touch to pause, press play to watch.</p>
+  <div class="showcase-viewport"><div class="showcase-track" id="showcaseTrack"><!-- rendered by js/main.js from VIDEOS --></div></div>
+  <p class="center"><a class="btn btn-dark" href="https://harshu-graphics.netlify.app/client-reels" target="_blank" rel="noopener">See the full portfolio site →</a></p>
+</section>
+
+<!-- ================= AI SUITE BAND ================= -->
+<section class="section dark-band">
+  <div class="section-head"><p class="kicker">XTN Intelligence Engine</p><h2>Power your growth with the XTN AI Suite</h2></div>
+  <p class="lead-text light">Curated daily tech intelligence, industry developments and AI automation insights — directly to your inbox. Coming soon: sign up early for exclusive early access and offers.</p>
+  <form id="aiForm" class="inline-form">
+    <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
+    <button class="btn btn-light" type="submit">Sign Up Early</button>
+  </form>
+  <p id="aiNote" class="form-note" hidden>Thank you — your sign-up has been received.</p>
+</section>
+
+<!-- ================= TESTIMONIALS + CLIENTS ================= -->
+<section class="section alt" id="clients">
+  <div class="section-head"><p class="kicker dark">What Our Clients Say</p><h2>Feedback from our valued clients and partner organizations</h2></div>
+  <div class="t-stage" id="tStage"><!-- rendered by js/main.js from TESTIMONIALS --></div>
+  <div class="t-controls"><button id="tPrev" aria-label="Previous testimonial">←</button><span id="tCount"></span><button id="tNext" aria-label="Next testimonial">→</button></div>
+  <!-- NOTE: "Our Clients" appears ONCE only — at the top of the page (user's request, 29 Nov 2026). -->
+</section>
+
+<!-- ================= CERTIFICATIONS & PARTNER BADGES (images supplied by the user) ================= -->
+<section class="section">
+  <div class="section-head"><p class="kicker dark">Certifications &amp; Platforms</p><h2>Certified expertise across the platforms we build on</h2></div>
+  <div class="badges-row">
+    <figure><img loading="lazy" src="assets/badges/badge-php.webp" alt="PHP badge"><figcaption>PHP Development</figcaption></figure>
+    <figure><img loading="lazy" src="assets/badges/badge-wordpress.webp" alt="Certified WordPress Experts badge"><figcaption>Certified WordPress Experts</figcaption></figure>
+    <figure><img loading="lazy" src="assets/badges/badge-wix.webp" alt="Wix Partner Editor X badge"><figcaption>Wix Partner — Editor X</figcaption></figure>
+    <figure><img loading="lazy" src="assets/badges/badge-shopify.webp" alt="Shopify Certified Partner badge"><figcaption>Shopify Certified Partner</figcaption></figure>
+    <figure><img loading="lazy" src="assets/badges/badge-html5.webp" alt="HTML5 Developer Certification badge"><figcaption>HTML5 Developer Certification</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= BE THE PARTNER — partner form, same mail system ================= -->
+<section class="section alt" id="partner">
+  <div class="section-head"><p class="kicker dark">Partner With XTN</p><h2>Be the partner with XTN</h2></div>
+  <p class="lead-text">Grow with us as a <strong>CAP (Client Acquisition Partner)</strong>, <strong>Tech Partner</strong>, <strong>Sales Partner</strong> or <strong>Service Provider</strong>. Fill the form — it reaches our team by email, the same way project enquiries do.</p>
+  <!-- Same delivery route as the project form: FormSubmit AJAX -> xplorevostn@gmail.com (see js/main.js). -->
+  <form id="partnerForm" class="consult-form">
+    <div id="partnerFields">
+      <label>Your name<input required name="name" autocomplete="name"></label>
+      <label>Email<input required type="email" name="email" autocomplete="email"></label>
+      <label>Phone / WhatsApp<input required name="phone" autocomplete="tel"></label>
+      <label>Company / Organisation (optional)<input name="company"></label>
+      <label>Partner type
+        <select name="partner_type">
+          <option>CAP — Client Acquisition Partner</option><option>Tech Partner</option>
+          <option>Sales Partner</option><option>Service Provider</option>
+        </select></label>
+      <label>How would you like to partner with XTN?<textarea required name="message" rows="4" placeholder="Your network, skills, services, region…"></textarea></label>
+      <button class="btn btn-dark big-btn" type="submit" id="partnerBtn">Apply to Be a Partner</button>
+    </div>
+    <div id="partnerSuccess" class="form-success" hidden>
+      <h3>Thank you — your partner application has been successfully received.</h3>
+      <p>Our partnerships team will review it and get back to you.</p>
+    </div>
+  </form>
+</section>
+
+<!-- ================= CAREERS — community for opportunities ================= -->
+<section class="section dark-band" id="careers">
+  <div class="section-head"><p class="kicker">Careers at XTN</p><h2>Join our community for opportunities in XTN</h2></div>
+  <p class="lead-text light">Internships, freelance projects, collaborations and openings across development, AI, design, marketing and sales — shared first inside our community.</p>
+  <a class="btn btn-light" href="https://chat.whatsapp.com/GY2GwPUTC8uAXP0gGGTzL7" target="_blank" rel="noopener">Join the XTN Community on WhatsApp →</a>
+</section>
+
+<!-- ================= CONTACT — functional form to xplorevostn@gmail.com ================= -->
+<section class="section" id="contact">
+  <div class="section-head center-head"><img class="contact-logo" src="assets/logo.webp" alt="XTN logo"><p class="kicker dark">Start a Project</p><h2>Let's build your next digital product</h2></div>
+  <p class="lead-text center">Tell us about your idea and we will help you turn it into a scalable solution.</p>
+  <!-- HOW THE FORM WORKS (developers): on submit, js/main.js POSTs all fields as JSON
+       to FormSubmit's AJAX endpoint for xplorevostn@gmail.com. Success replaces the
+       form with the green "successfully received" panel. ONE-TIME: the first-ever
+       submission triggers an activation email to xplorevostn@gmail.com — the owner
+       clicks "Activate" once; after that every enquiry delivers automatically. -->
+  <form id="consultForm" class="consult-form">
+    <div id="formFields">
+      <label>Your name<input required name="name" autocomplete="name"></label>
+      <label>Business email<input required type="email" name="email" autocomplete="email"></label>
+      <label>Service
+        <select name="service" id="serviceSelect">
+          <option>Full-Stack Web Development</option><option>Mobile / App Development</option><option>AI / ML Integration</option>
+          <option>Cybersecurity</option><option>Cloud &amp; DevOps</option><option>UI/UX &amp; Design</option>
+          <option>Digital Marketing</option><option>AI Content Creation</option><option>Social Media Management</option><option>Other / Not sure yet</option>
+        </select></label>
+      <label>Budget range (optional)<input name="budget" placeholder="e.g. ₹1–3 lakh"></label>
+      <label>Project details<textarea required name="message" rows="4" placeholder="Goals, timeline, anything we should know"></textarea></label>
+      <p id="formError" class="form-error" hidden></p>
+      <button class="btn btn-dark big-btn" type="submit" id="submitBtn">Request Consultation</button>
+    </div>
+    <div id="formSuccess" class="form-success" hidden>
+      <h3>Thank you — your enquiry has been successfully received.</h3>
+      <p id="successSummary"></p>
+      <button type="button" class="btn btn-dark" id="againBtn">Send another enquiry</button>
+    </div>
+  </form>
+  <div class="contact-row">
+    <a href="mailto:projects@xplorevo.tech">projects@xplorevo.tech</a>
+    <a href="mailto:contact@xplorevo.tech">contact@xplorevo.tech</a>
+    <a href="tel:+919270772205">Phone / WhatsApp: +91 92707 72205</a>
+    <a href="tel:+919763262025">+91 97632 62025</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER — corporate, with socials ================= -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <img src="assets/xtn-logo-dark.webp" alt="XTN logo" class="footer-logo">
+      <p><strong>Xplorevo Tech Network (XTN)</strong><br>Powered by Xplorevo Private Limited</p>
+      <p>Engineering the Next Generation of Digital Products. One Technology Partner. End-to-End Execution.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Full-Stack Development</a><a href="#services">Mobile &amp; App Development</a>
+      <a href="#services">AI / ML Integration</a><a href="#services">Cybersecurity</a>
+      <a href="#services">Cloud &amp; DevOps</a><a href="#services">Digital Marketing</a>
+      <a href="#services">AI Content Creation</a><a href="#services">Social Media Management</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#clients-top">Our Clients</a><a href="#showcase">Video Showcase</a>
+      <a href="#process">Our Process</a><a href="team.html">Meet Our Team</a><a href="ai-updates.html">AI Updates</a><a href="#partner">Be a Partner</a>
+      <a href="#careers">Careers</a><a href="#contact">Start a Project</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect With Us</h4>
+      <a href="https://wa.me/919270772205" target="_blank" rel="noopener">WhatsApp: +91 92707 72205</a>
+      <a href="https://www.instagram.com/xplorevo_tech_network/" target="_blank" rel="noopener">Instagram: @xplorevo_tech_network</a>
+      <a href="https://www.linkedin.com/company/xtn-xplorevo-tech-network/?originalSubdomain=in" target="_blank" rel="noopener">LinkedIn: XTN — Xplorevo Tech Network</a>
+      <a href="mailto:projects@xplorevo.tech">projects@xplorevo.tech</a>
+      <a href="mailto:contact@xplorevo.tech">contact@xplorevo.tech</a>
+      <a href="tel:+919763262025">Call: +91 97632 62025</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Xplorevo Private Limited. All rights reserved.</p>
+    <p><a href="https://xplorevo.tech" target="_blank" rel="noopener">xplorevo.tech</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

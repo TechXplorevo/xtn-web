@@ -1,0 +1,27 @@
+# ============================================================
+# Netlify configuration — XTN Website
+# Developers: this site is 100% static. No build command needed.
+# Netlify reads this file automatically on Git deploy AND on
+# drag-and-drop deploy (app.netlify.com/drop).
+# ============================================================
+[build]
+  publish = "."
+  command = ""
+
+# SPA-style fallback: any unknown path serves the homepage
+# (this is a single-page site, so this is safe)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Cache static assets for 1 year (they are versioned by deploy)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
