@@ -297,10 +297,10 @@ footer{background:#000;color:#c6c6c6;padding:52px 5vw 0;line-height:1.75}
    - Team: 3D flip cards (click/tap, see js/flip.js)
    ============================================================ */
 .stack-wrap{margin-top:6px}
-.stack-panel{position:sticky;top:calc(72px + var(--i)*16px);z-index:calc(2 + var(--i));background:#fff;border:1px solid var(--line);padding:26px 26px 30px;margin-bottom:22px;box-shadow:0 -12px 28px rgba(7,26,48,.06)}
+.stack-panel{position:sticky;top:calc(70px + var(--i)*52px);z-index:calc(2 + var(--i));background:#fff;border:1px solid var(--line);padding:0 26px 30px;margin-bottom:22px;box-shadow:0 -12px 28px rgba(7,26,48,.06)}
 .stack-panel:nth-child(2){background:#f2f6fa}
 .stack-panel:nth-child(3){background:#e9f0f8}
-.stack-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px;flex-wrap:wrap}
+.stack-head{display:flex;align-items:baseline;gap:16px;background:rgba(11,92,173,.08);border-bottom:1px solid var(--line);padding:14px 26px;margin:0 -26px 20px;flex-wrap:wrap;min-height:52px}
 .stack-tag{font-weight:700;color:#0b5cad;letter-spacing:.04em;white-space:nowrap}
 .stack-head h3{margin:0;font-size:1.3rem;color:#071a30}
 .stack-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -317,7 +317,7 @@ footer{background:#000;color:#c6c6c6;padding:52px 5vw 0;line-height:1.75}
 .flip-front{display:flex;flex-direction:column}
 .flip-front img{aspect-ratio:auto;flex:1 1 auto;min-height:0;width:100%;object-fit:cover;object-position:top;display:block;margin-bottom:16px}
 .flip-text h3{margin:0}
-.flip-back{transform:rotateY(180deg);overflow-y:auto}
+.flip-back{transform:rotateY(180deg);overflow-y:auto;padding-bottom:34px}
 .flip-back h3{margin:0;font-size:1.08rem}
 .flip-back p{font-size:.93rem}
 .flip-hint{display:inline-block;margin-top:12px;font-weight:700;color:#0b5cad;font-size:.88rem}
