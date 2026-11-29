@@ -21,7 +21,18 @@
           v.removeAttribute("poster");
           v.src = URL.createObjectURL(b);
           v.load();
-          if (v.hasAttribute("autoplay")) { var pr = v.play(); if (pr) pr.catch(function () {}); }
+          if (v.hasAttribute("autoplay")) {
+            var tryPlay = function () { var pr = v.play(); if (pr) pr.catch(function () {}); };
+            tryPlay();
+            /* Below-the-fold background videos can be held back by the browser;
+               nudge them again the moment they scroll into view. */
+            if ("IntersectionObserver" in window) {
+              var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) { if (e.isIntersecting) { tryPlay(); io.disconnect(); } });
+              }, { threshold: 0.05 });
+              io.observe(v);
+            }
+          }
         })
         .catch(function () {});
     });
