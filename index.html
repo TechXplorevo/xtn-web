@@ -90,15 +90,24 @@
   </div>
 </section>
 
-<!-- ================= SERVICES — sliding carousel of the nine domains ================= -->
+<!-- ============ SERVICES — nine domains in three stacked panels (Razorpay-style:
+     panels stick and stack as you scroll; static below 820px) ============ -->
 <section class="section alt" id="services">
   <div class="section-head"><p class="kicker dark">What We Build</p><h2>Nine domains. One network. Build, launch and grow.</h2></div>
-  <div class="svc-slider">
-    <button class="svc-arrow" id="svcPrev" aria-label="Previous services">←</button>
-    <div class="svc-viewport"><div class="svc-track" id="svcTrack"><!-- rendered by js/main.js from SERVICES --></div></div>
-    <button class="svc-arrow" id="svcNext" aria-label="Next services">→</button>
+<div class="stack-wrap">
+  <div class="stack-panel" style="--i:0">
+    <div class="stack-head"><span class="stack-tag">01 · Build</span><h3>Products & platforms</h3></div>
+    <div class="stack-cards"><article class="svc-card"><span class="cell-num">01</span><h3>Full-Stack Development</h3><p>Production-grade web apps, APIs, and platforms for real clients.</p><div class="tags"><i>React</i><i>Node.js</i><i>Next.js</i><i>PostgreSQL</i></div></article><article class="svc-card"><span class="cell-num">02</span><h3>Mobile & App Dev</h3><p>Cross-platform mobile solutions — practical, user-first, deployed.</p><div class="tags"><i>Flutter</i><i>React Native</i><i>iOS</i><i>Android</i></div></article><article class="svc-card"><span class="cell-num">06</span><h3>UI/UX & Design</h3><p>Research-backed, pixel-perfect interfaces that prototype, test, and ship.</p><div class="tags"><i>Figma</i><i>Design Systems</i><i>Prototyping</i><i>UX Research</i></div></article></div>
   </div>
-  <div class="svc-dots" id="svcDots"></div>
+  <div class="stack-panel" style="--i:1">
+    <div class="stack-head"><span class="stack-tag">02 · Intelligence, Cloud & Security</span><h3>Systems that scale, safely</h3></div>
+    <div class="stack-cards"><article class="svc-card"><span class="cell-num">03</span><h3>AI / ML Integration</h3><p>From chatbots to computer vision — intelligent systems that work in production.</p><div class="tags"><i>Python</i><i>TensorFlow</i><i>LLMs</i><i>OpenCV</i></div></article><article class="svc-card"><span class="cell-num">04</span><h3>Cybersecurity</h3><p>Security audits, penetration testing, and hardened architectures.</p><div class="tags"><i>Pen Testing</i><i>OWASP</i><i>CTF</i><i>Linux</i></div></article><article class="svc-card"><span class="cell-num">05</span><h3>Cloud & DevOps</h3><p>CI/CD pipelines, containerization and scalable infrastructure.</p><div class="tags"><i>AWS</i><i>Docker</i><i>Kubernetes</i><i>GH Actions</i></div></article></div>
+  </div>
+  <div class="stack-panel" style="--i:2">
+    <div class="stack-head"><span class="stack-tag">03 · Grow</span><h3>Audiences into enquiries</h3></div>
+    <div class="stack-cards"><article class="svc-card"><span class="cell-num">07</span><h3>Digital Marketing</h3><p>Campaigns and growth execution that turn your website and content into enquiries.</p><div class="tags"><i>Meta Ads</i><i>Lead Generation</i><i>Funnels</i><i>Analytics</i></div></article><article class="svc-card"><span class="cell-num">08</span><h3>AI Content Creation</h3><p>AI-assisted video and content production — explainers, short-form social videos, brand storytelling.</p><div class="tags"><i>AI Video</i><i>Explainers</i><i>Short-Form</i><i>Brand Content</i></div></article><article class="svc-card"><span class="cell-num">09</span><h3>Social Media Management</h3><p>Strategy, content planning and day-to-day management of your social presence.</p><div class="tags"><i>Strategy</i><i>Content Planning</i><i>Management</i><i>Campaigns</i></div></article></div>
+  </div>
+</div>
 </section>
 
 <!-- ================= WHY XTN + COMPARISON ================= -->

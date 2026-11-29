@@ -70,8 +70,7 @@ const clientCard = c => `<a href="${c.url}" target="_blank" rel="noopener" aria-
 /* "Our Clients" renders ONCE — in the band at the top of the page. */
 document.getElementById("clientsRow").innerHTML = CLIENTS.map(clientCard).join("");
 
-document.getElementById("svcTrack").innerHTML = SERVICES.map(s =>
-  `<article class="svc-card"><span class="cell-num">${s.n}</span><h3>${s.t}</h3><p>${s.d}</p><div class="tags">${s.tags.map(t=>`<i>${t}</i>`).join("")}</div></article>`).join("");
+/* Services render statically in index.html (stacked panels) from the SERVICES data above. */
 
 /* Showcase: cards are duplicated once by the glide engine for a seamless loop.
    Each video has TWO sources: the local file first (fast, self-hosted), then the
@@ -101,25 +100,6 @@ addEventListener("scroll", () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   document.getElementById("scroll-progress").style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
 }, { passive:true });
-
-/* Services slider: auto-advances, arrows + dots, pauses on hover/focus */
-(function(){
-  const track = document.getElementById("svcTrack"), dots = document.getElementById("svcDots");
-  const perView = () => innerWidth <= 600 ? 1 : innerWidth <= 900 ? 2 : 3;
-  const pages = () => Math.ceil(SERVICES.length / perView());
-  let page = 0, timer;
-  function renderDots(){ dots.innerHTML = Array.from({length:pages()},(_,i)=>`<button aria-label="Services page ${i+1}" class="${i===page?"on":""}"></button>`).join("");
-    dots.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>go(i)); }
-  function go(i){ page = (i + pages()) % pages();
-    track.style.transform = `translateX(-${page * 100}%)`; renderDots(); }
-  function auto(){ if (!reduced) timer = setInterval(()=>go(page+1), 3600); }
-  document.getElementById("svcNext").onclick = () => go(page+1);
-  document.getElementById("svcPrev").onclick = () => go(page-1);
-  track.addEventListener("mouseenter", ()=>clearInterval(timer));
-  track.addEventListener("mouseleave", auto);
-  addEventListener("resize", ()=>go(0));
-  go(0); auto();
-})();
 
 /* Showcase glide: gentle continuous left-to-right drift, seamless loop.
    Pauses on hover/focus/touch; only one video plays at a time. */
