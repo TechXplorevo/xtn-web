@@ -13,6 +13,7 @@
    xplorevo.tech site itself does; swap in Rebel's own logo when supplied. */
 const CLIENTS = [
   { name:"Xplorevo Pvt Ltd",        img:"assets/clients/xplorevo.webp",   url:"https://xplorevo.tech/" },
+  { name:"VeriPeers",               img:"assets/clients/veripeers.webp", url:"https://veripeers.com" },
   { name:"E-Cell MESWCOE, Pune",    img:"assets/clients/ecell.webp",      url:"https://ecellmeswcoe.vercel.app/" },
   { name:"Dasvande Technologies",   img:"assets/clients/dasvande.webp",   url:"https://jobs.dairydictionary.com/" },
   { name:"Gramintech Foundation",  img:"assets/clients/gramintech.webp", url:"https://gramintechfoundation.netlify.app/" },
