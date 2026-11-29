@@ -1,0 +1,30 @@
+/* GitHub Pages video fix (js/vid-fix.js)
+   Same constraint as the images: the repo cannot hold real MP4s via the API,
+   so on *.github.io ONLY this script loads assets/vid-data.js, decodes the
+   embedded background videos and plays them from blob URLs. Everywhere else
+   it does nothing — the real local files play. */
+(function () {
+  if (!/\.github\.io$/.test(location.hostname)) return;
+  var s = document.createElement("script");
+  s.src = "assets/vid-data.js";
+  s.onload = function () {
+    var D = window.VID_DATA || {};
+    document.querySelectorAll("video").forEach(function (v) {
+      var key = null;
+      v.querySelectorAll("source").forEach(function (so) {
+        var k = so.getAttribute("src"); if (k && D[k]) key = k;
+      });
+      if (!key) return;
+      fetch("data:video/mp4;base64," + D[key])
+        .then(function (r) { return r.blob(); })
+        .then(function (b) {
+          v.removeAttribute("poster");
+          v.src = URL.createObjectURL(b);
+          v.load();
+          if (v.hasAttribute("autoplay")) { var pr = v.play(); if (pr) pr.catch(function () {}); }
+        })
+        .catch(function () {});
+    });
+  };
+  document.head.appendChild(s);
+})();

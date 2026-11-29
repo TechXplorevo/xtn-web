@@ -108,6 +108,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 <link rel="icon" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#071a30">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 <!--JSONLD-->
@@ -179,6 +182,22 @@ TEMPLATE = r"""<!DOCTYPE html>
   </div>
 </footer>
 <script src="js/img-fix.js"></script>
+<script src="js/a2hs.js"></script>
+<!-- Add-to-Home-Screen popup: shown once per device only (js/a2hs.js) -->
+<div class="a2hs" id="a2hsPopup" hidden role="dialog" aria-label="Add XTN to your home screen">
+  <button class="a2hs-close" id="a2hsClose" type="button" aria-label="Close">&times;</button>
+  <img class="a2hs-logo" src="assets/logo.webp" alt="XTN logo">
+  <h3>Use XTN as an app</h3>
+  <p>Add XTN to your home screen for one-tap access &mdash; and get the <strong>daily AI updates</strong> every morning, right from your home screen.</p>
+  <div class="a2hs-actions">
+    <button class="btn btn-dark" id="a2hsAdd" type="button">Add to Home Screen</button>
+    <button class="a2hs-later" id="a2hsLater" type="button">Not now</button>
+  </div>
+  <p class="a2hs-steps" id="a2hsSteps" hidden></p>
+</div>
+<!-- Sticky mobile action bar -->
+<div class="mobile-cta"><a class="cta-project" href="index.html#contact">Start a Project</a><a class="cta-wa" href="https://wa.me/919270772205" target="_blank" rel="noopener">WhatsApp Us</a></div>
+
 <script>
 const nav=document.getElementById("mainNav"),toggle=document.getElementById("navToggle");
 toggle.addEventListener("click",()=>{const o=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",o);});

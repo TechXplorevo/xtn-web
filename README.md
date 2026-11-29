@@ -20,5 +20,17 @@ For a full self-hosted deployment (Netlify/custom domain), deploy the release zi
 instead — it contains the real media files — or `git push` the real `assets/`
 folder from a workstation once, which also retires both workarounds.
 
+## App popup, mobile pass & background videos (2026-11-29)
+- **Add-to-Home-Screen popup** (`js/a2hs.js` + `manifest.webmanifest`): shown once
+  per device (~1.4s after load), invites visitors to install XTN as an app for
+  daily AI updates; the choice is stored in localStorage and it never reappears
+  on that device (nor inside the installed app). Icons `assets/icon-192/512.png`
+  ship in the zip; like all binaries they are absent from this repo.
+- **Mobile**: sticky bottom action bar (Start a Project / WhatsApp), larger
+  type, full-width hero buttons, snap-scrolling clients row, 16px form inputs.
+- **Background videos on GitHub Pages**: `assets/vid-data.js` embeds a 212 KB
+  recompression of the hero wave video + the process loop; `js/vid-fix.js`
+  plays them from blob URLs on *.github.io only.
+
 ## Deploy (Netlify)
 Drag the full folder (code + assets) onto https://app.netlify.com/drop, or connect this repo in Netlify with an empty build command and publish directory `.`.

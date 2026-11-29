@@ -230,3 +230,52 @@ footer{background:#000;color:#c6c6c6;padding:52px 5vw 0;line-height:1.75}
   .showcase-track figure{flex-basis:172px}
   .flow-step span{width:40px;height:40px}
 }
+
+/* ============================================================
+   MOBILE PROFESSIONAL PASS + APP POPUP + STICKY CTA (2026-11-29)
+   ============================================================ */
+.mobile-cta{display:none}
+.a2hs{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;width:min(430px,calc(100vw - 28px));background:#fff;color:#12263a;border:1px solid #d7dee8;border-top:4px solid #0b5cad;box-shadow:0 18px 50px rgba(7,26,48,.28);padding:22px 22px 18px;text-align:left}
+.a2hs[hidden]{display:none}
+.a2hs-logo{height:40px;width:auto;display:block;margin-bottom:10px}
+.a2hs h3{margin:0 0 6px;font-size:1.18rem;color:#071a30}
+.a2hs p{margin:0 0 14px;font-size:.94rem;line-height:1.5;color:#3c4f66}
+.a2hs-actions{display:flex;gap:10px;flex-wrap:wrap}
+.a2hs-later{background:#fff;border:1px solid #b9c6d6;color:#12263a;padding:.68rem 1.1rem;font-weight:600;cursor:pointer}
+.a2hs-close{position:absolute;top:6px;right:10px;background:none;border:0;font-size:1.5rem;line-height:1;color:#5a6f88;cursor:pointer;padding:6px}
+.a2hs-steps{margin:12px 0 0;font-size:.88rem;background:#eef4fa;border:1px solid #d7e4f2;padding:10px 12px;color:#12263a}
+@media(max-width:820px){
+  body{padding-bottom:66px}
+  .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;background:#071a30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -6px 24px rgba(7,26,48,.25)}
+  .mobile-cta a{flex:1;text-align:center;padding:.78rem .5rem;font-weight:700;font-size:.95rem;text-decoration:none}
+  .mobile-cta .cta-project{background:#0b5cad;color:#fff}
+  .mobile-cta .cta-wa{background:#fff;color:#071a30}
+  .section{padding:52px 0}
+  .hero{min-height:92svh}
+  .hero-inner{padding:96px 0 64px}
+  .hero h1{font-size:clamp(1.85rem,8.4vw,2.6rem);line-height:1.14}
+  .hero-lead{font-size:1.02rem;line-height:1.55}
+  .hero-actions{display:flex;flex-direction:column;gap:10px}
+  .hero-actions .btn{text-align:center;padding:.9rem 1rem}
+  .section-head h2,.ai-head h2{font-size:1.55rem;line-height:1.2}
+  .lead-text{font-size:1rem}
+  .clients-row{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:8px;scroll-snap-type:x mandatory}
+  .clients-row>*{scroll-snap-align:start}
+  .badges-row img{height:52px}
+  .svc-card{padding:22px 20px}
+  .flow{gap:14px}
+  .news-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr;gap:14px}
+  .team-card img{aspect-ratio:1/1;object-fit:cover}
+  .consult-form input,.consult-form select,.consult-form textarea,.inline-form input{font-size:16px;padding:.85rem .9rem}
+  .big-btn{width:100%;padding:1rem}
+  .footer-grid{gap:26px}
+  .footer-bottom{flex-direction:column;gap:6px;text-align:center}
+  .a2hs{bottom:76px;padding:20px 18px 16px}
+  .a2hs-actions .btn,.a2hs-later{flex:1;text-align:center}
+}
+@media(max-width:480px){
+  .team-grid{grid-template-columns:1fr}
+  .hero-inner{padding:88px 0 56px}
+  .contact-logo{height:44px}
+}
