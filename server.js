@@ -8,8 +8,10 @@
     ADMIN_USERNAME   Admin login email/username
     ADMIN_PASSWORD   Admin password (set this only on the server, never in Git)
   Optional:
-    PORT             Default: 3000
-    HOST             Default: 0.0.0.0
+    PORT               Default: 3000
+    HOST               Default: 0.0.0.0
+    ADMIN_ALLOWED_IPS  Comma-separated admin IP allowlist (recommended)
+    TRUST_PROXY        Set to 1 only behind your own trusted reverse proxy
 */
 const http = require("http");
 const fs = require("fs");
@@ -25,10 +27,11 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "0.0.0.0";
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "ceo@xplorevo.tech";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "";
-const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+const SESSION_TTL_MS = 2 * 60 * 60 * 1000;
 const MAX_JSON_BYTES = 4 * 1024 * 1024;
 const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
 
+const ADMIN_ALLOWED_IPS = new Set(String(process.env.ADMIN_ALLOWED_IPS || "").split(",").map(ip => ip.trim()).filter(Boolean));
 const sessions = new Map(); // token -> expiresAt
 const loginAttempts = new Map(); // ip -> {count, resetAt}
 
@@ -114,6 +117,27 @@ function isAuthenticated(req) {
   return true;
 }
 
+function clientIp(req) {
+  if (process.env.TRUST_PROXY === "1" && req.headers["x-forwarded-for"]) {
+    return String(req.headers["x-forwarded-for"]).split(",")[0].trim().replace(/^::ffff:/, "");
+  }
+  return String(req.socket.remoteAddress || "").replace(/^::ffff:/, "");
+}
+
+function adminIpAllowed(req) {
+  return ADMIN_ALLOWED_IPS.size === 0 || ADMIN_ALLOWED_IPS.has(clientIp(req));
+}
+
+function sameOrigin(req) {
+  const origin = req.headers.origin;
+  if (!origin) return true;
+  try {
+    return new URL(origin).host === req.headers.host;
+  } catch {
+    return false;
+  }
+}
+
 function requireAdmin(req, res) {
   if (isAuthenticated(req)) return true;
   sendJson(res, 401, { ok: false, error: "Admin login required." });
@@ -184,6 +208,12 @@ function removeUploadedFile(publicPath) {
 }
 
 async function handleApi(req, res, url) {
+  if (url.pathname.startsWith("/api/admin/") && !adminIpAllowed(req)) {
+    return sendJson(res, 404, { ok: false, error: "Not found." });
+  }
+  if (url.pathname.startsWith("/api/admin/") && req.method !== "GET" && !sameOrigin(req)) {
+    return sendJson(res, 403, { ok: false, error: "Cross-origin admin request blocked." });
+  }
   if (url.pathname === "/api/cms" && req.method === "GET") {
     return sendJson(res, 200, readCms());
   }
@@ -215,14 +245,14 @@ async function handleApi(req, res, url) {
     const token = crypto.randomBytes(32).toString("hex");
     sessions.set(token, now + SESSION_TTL_MS);
     const secure = req.headers["x-forwarded-proto"] === "https" || process.env.COOKIE_SECURE === "1";
-    res.setHeader("Set-Cookie", `xtn_admin_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}${secure ? "; Secure" : ""}`);
+    res.setHeader("Set-Cookie", `xtn_admin_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_TTL_MS / 1000}${secure ? "; Secure" : ""}`);
     return sendJson(res, 200, { ok: true });
   }
 
   if (url.pathname === "/api/admin/logout" && req.method === "POST") {
     const token = parseCookies(req).xtn_admin_session;
     if (token) sessions.delete(token);
-    res.setHeader("Set-Cookie", "xtn_admin_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0");
+    res.setHeader("Set-Cookie", "xtn_admin_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0");
     return sendJson(res, 200, { ok: true });
   }
 
@@ -330,6 +360,19 @@ function serveStatic(req, res, url) {
   let pathname = decodeURIComponent(url.pathname);
   if (pathname === "/") pathname = "/index.html";
   if (pathname === "/admin") pathname = "/admin.html";
+  if (pathname === "/admin-login") pathname = "/admin-login.html";
+
+  const adminLoginPaths = new Set(["/admin-login.html", "/js/admin-login.js"]);
+  const protectedAdminPaths = new Set(["/admin.html", "/js/admin.js"]);
+  if ((adminLoginPaths.has(pathname) && !adminIpAllowed(req)) ||
+      (protectedAdminPaths.has(pathname) && (!adminIpAllowed(req) || !isAuthenticated(req)))) {
+    res.writeHead(404, {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow, noarchive",
+    });
+    return res.end("Not found");
+  }
 
   const blocked = ["/server.js", "/package.json", "/.env"];
   if (blocked.includes(pathname) || pathname.startsWith("/data/") || pathname.startsWith("/tools/") || pathname.split("/").some(part => part.startsWith("."))) {
@@ -357,6 +400,12 @@ function serveStatic(req, res, url) {
       "X-Frame-Options": "SAMEORIGIN",
       "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=86400",
     };
+    if (pathname.startsWith("/admin") || pathname === "/js/admin.js" || pathname === "/js/admin-login.js" || pathname === "/css/admin.css") {
+      headers["Cache-Control"] = "no-store";
+      headers["X-Robots-Tag"] = "noindex, nofollow, noarchive";
+      headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data: https:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+      headers["X-Frame-Options"] = "DENY";
+    }
     if (req.method === "HEAD") {
       res.writeHead(200, headers);
       return res.end();

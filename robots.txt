@@ -1,4 +1,7 @@
 # XTN robots — allow all crawlers, point them at the sitemap
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /admin-login.html
+Disallow: /api/admin/
 Sitemap: https://xplorevo.tech/sitemap.xml

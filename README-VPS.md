@@ -25,7 +25,8 @@ node server.js
 Then open:
 
 - Website: `http://YOUR_SERVER_IP:3000/`
-- Admin: `http://YOUR_SERVER_IP:3000/admin.html`
+- Admin login: `http://YOUR_SERVER_IP:3000/admin-login.html`
+- Admin dashboard: `http://YOUR_SERVER_IP:3000/admin.html` (returns 404 until logged in)
 
 For production, run the Node server behind Nginx/Apache with HTTPS and keep it
 alive with PM2 or systemd.
@@ -55,10 +56,18 @@ folders together.
 
 ## Security notes
 
+- There is no public Admin link on the website.
+- The admin dashboard and its JavaScript return 404 to unauthenticated visitors;
+  normal users cannot open the dashboard by guessing `/admin.html`.
 - Admin authentication is checked on the server; the password is not embedded
   in the browser code.
-- Sessions use an HttpOnly cookie and expire after 8 hours.
-- Login attempts are rate-limited.
+- Sessions use an HttpOnly, SameSite=Strict cookie and expire after 2 hours.
+- Login attempts are rate-limited, cross-origin admin requests are blocked, and
+  admin pages send no-store/noindex/security headers.
+- For maximum protection, set `ADMIN_ALLOWED_IPS` to your office/home public IP
+  addresses. When set, the login page, dashboard and admin API return 404 to
+  every other IP address. Example:
+  `ADMIN_ALLOWED_IPS="203.0.113.10,198.51.100.25"`
 - Always use HTTPS in production so the login and session cookie are encrypted.
 - GitHub Pages is static hosting, so the Admin API cannot run there. Use this
   VPS Node server for admin uploads.

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>XTN Admin Login</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<main class="admin-shell">
+  <section class="card login-card">
+    <p class="eyebrow">Xplorevo Tech Network</p>
+    <h1>Admin Login</h1>
+    <p class="muted">Authorized access only. The admin dashboard is not available to normal website visitors.</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <form id="loginForm">
+      <label>Username / Email
+        <input name="username" type="email" autocomplete="username" required placeholder="ceo@xplorevo.tech">
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+      </label>
+      <button class="button primary" type="submit">Login Securely</button>
+    </form>
+    <p class="muted"><a href="index.html">← Back to website</a></p>
+  </section>
+</main>
+<script src="js/admin-login.js"></script>
+</body>
+</html>

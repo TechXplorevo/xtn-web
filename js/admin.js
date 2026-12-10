@@ -1,8 +1,6 @@
 "use strict";
 
 const statusEl = document.getElementById("status");
-const loginCard = document.getElementById("loginCard");
-const dashboard = document.getElementById("dashboard");
 const logoutBtn = document.getElementById("logoutBtn");
 let cms = { clients: [], ugc: [] };
 
@@ -55,51 +53,21 @@ async function loadCms() {
 async function checkSession() {
   try {
     const me = await api("api/admin/me");
-    const loggedIn = Boolean(me.authenticated);
-    loginCard.hidden = loggedIn;
-    dashboard.hidden = !loggedIn;
-    logoutBtn.hidden = !loggedIn;
-    if (!me.configured) {
-      setStatus("Admin password is not configured on this server yet. Set ADMIN_PASSWORD on the VPS and restart server.js.", true);
-    } else if (loggedIn) {
-      await loadCms();
-      setStatus("Logged in. Changes appear on the homepage immediately.");
+    if (!me.authenticated) {
+      location.replace("admin-login.html");
+      return;
     }
+    await loadCms();
+    setStatus("Logged in securely. Changes appear on the homepage immediately.");
   } catch (error) {
-    loginCard.hidden = false;
-    dashboard.hidden = true;
-    logoutBtn.hidden = true;
-    setStatus("Admin API is unavailable here. Deploy with the included VPS server.js to use admin uploads.", true);
+    location.replace("admin-login.html");
   }
 }
 
-document.getElementById("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  const button = event.target.querySelector("button[type=submit]");
-  button.disabled = true;
-  setStatus("Checking login…");
-  try {
-    const form = new FormData(event.target);
-    await api("api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username: form.get("username"), password: form.get("password") }),
-    });
-    event.target.reset();
-    await checkSession();
-  } catch (error) {
-    setStatus(error.message, true);
-  } finally {
-    button.disabled = false;
-  }
-});
 
 logoutBtn.addEventListener("click", async () => {
   await api("api/admin/logout", { method: "POST" }).catch(() => {});
-  cms = { clients: [], ugc: [] };
-  renderLists();
-  await checkSession();
-  setStatus("Logged out.");
+  location.replace("admin-login.html");
 });
 
 function fileToDataUrl(file) {
