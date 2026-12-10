@@ -67,9 +67,15 @@ const TESTIMONIALS = [
 ];
 
 /* ---------- 2) RENDER ---------- */
-const clientCard = c => `<a href="${c.url}" target="_blank" rel="noopener" aria-label="${c.name} website"><img loading="lazy" decoding="async" src="${c.img}" alt="${c.name} logo"><span>${c.name}</span></a>`;
-/* "Our Clients" renders ONCE — in the band at the top of the page. */
-document.getElementById("clientsRow").innerHTML = CLIENTS.map(clientCard).join("");
+const escHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const clientCard = c => `<a href="${escHtml(c.url)}" target="_blank" rel="noopener" aria-label="${escHtml(c.name)} website"><img loading="lazy" decoding="async" src="${escHtml(c.img)}" alt="${escHtml(c.name)} logo"><span>${escHtml(c.name)}</span></a>`;
+function renderClients(extra = []) {
+  const added = Array.isArray(extra) ? extra.filter(c => c && c.name && c.img && c.url) : [];
+  document.getElementById("clientsRow").innerHTML = CLIENTS.concat(added).map(clientCard).join("");
+}
+/* "Our Clients" renders ONCE — in the band at the top of the page.
+   Admin-added clients are loaded from the VPS CMS API below when available. */
+renderClients();
 
 /* Services render statically in index.html (stacked panels) from the SERVICES data above. */
 
@@ -81,8 +87,14 @@ document.getElementById("clientsRow").innerHTML = CLIENTS.map(clientCard).join("
 const hostedSrc = f => f.startsWith("client-reel")
   ? `https://harshu-graphics.netlify.app/client-reels/${f}.mp4`
   : `https://harshu-graphics.netlify.app/films/${f}.mp4`;
-document.getElementById("showcaseTrack").innerHTML = VIDEOS.map(([f,p,t,c]) =>
-  `<figure><video controls preload="none" poster="${p}"><source src="assets/ugc/${f}.mp4" type="video/mp4"><source src="${hostedSrc(f)}" type="video/mp4"></video><figcaption><strong>${t}</strong><span>${c}</span></figcaption></figure>`).join("");
+function renderVideos(extra = []) {
+  const builtIn = VIDEOS.map(([f,p,t,c]) =>
+    `<figure><video controls preload="none" poster="${p}"><source src="assets/ugc/${f}.mp4" type="video/mp4"><source src="${hostedSrc(f)}" type="video/mp4"></video><figcaption><strong>${t}</strong><span>${c}</span></figcaption></figure>`);
+  const added = (Array.isArray(extra) ? extra : [])
+    .filter(v => v && v.title && v.videoUrl)
+    .map(v => `<figure><video controls preload="none" ${v.poster ? `poster="${escHtml(v.poster)}"` : ""}><source src="${escHtml(v.videoUrl)}"></video><figcaption><strong>${escHtml(v.title)}</strong><span>${escHtml(v.category || "UGC Reel")}</span></figcaption></figure>`);
+  document.getElementById("showcaseTrack").innerHTML = builtIn.concat(added).join("");
+}
 
 const tStage = document.getElementById("tStage");
 tStage.innerHTML = TESTIMONIALS.map((x,i) =>
@@ -104,7 +116,10 @@ addEventListener("scroll", () => {
 
 /* Showcase glide: gentle continuous left-to-right drift, seamless loop.
    Pauses on hover/focus/touch; only one video plays at a time. */
-(function(){
+let showcaseStarted = false;
+function startShowcaseGlide(){
+  if (showcaseStarted) return;
+  showcaseStarted = true;
   const track = document.getElementById("showcaseTrack");
   track.innerHTML += track.innerHTML.replaceAll("<video", '<video tabindex="-1" aria-hidden="true" data-clone="1"'); // seamless second half
   if (reduced) return;
@@ -117,6 +132,17 @@ addEventListener("scroll", () => {
   track.addEventListener("focusout", ()=>paused=false);
   (function step(){ if (!paused) { x -= 0.45; if (-x >= half()) x = 0; track.style.transform = `translateX(${x}px)`; } requestAnimationFrame(step); })();
   track.addEventListener("play", e => track.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); }), true);
+}
+/* Load admin-added client logos / UGC from the VPS server. On static hosting
+   (for example GitHub Pages) this request simply falls back to built-in content. */
+(function loadCmsContent(){
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 1800);
+  fetch("api/cms", { headers:{ "Accept":"application/json" }, signal:controller.signal })
+    .then(res => { if (!res.ok) throw new Error("CMS unavailable"); return res.json(); })
+    .then(data => { renderClients(data.clients); renderVideos(data.ugc); })
+    .catch(() => { renderVideos(); })
+    .finally(() => { clearTimeout(timer); startShowcaseGlide(); });
 })();
 
 /* Flowchart: steps light up in turn, progress line fills with them */

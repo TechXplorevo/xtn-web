@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>XTN Admin — Client Logos & UGC</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<main class="admin-shell">
+  <header class="admin-header">
+    <div>
+      <p class="eyebrow">Xplorevo Tech Network</p>
+      <h1>XTN Admin</h1>
+      <p>Add client logos and UGC content to the live website.</p>
+    </div>
+    <div class="header-actions">
+      <a class="button secondary" href="index.html">View Website</a>
+      <button class="button secondary" id="logoutBtn" type="button" hidden>Logout</button>
+    </div>
+  </header>
+
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <section class="card login-card" id="loginCard">
+    <h2>Admin Login</h2>
+    <p class="muted">This login works when the website is running through the included VPS server (<code>server.js</code>).</p>
+    <form id="loginForm">
+      <label>Username / Email
+        <input name="username" type="email" autocomplete="username" required placeholder="ceo@xplorevo.tech">
+      </label>
+      <label>Password
+        <input name="password" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+      </label>
+      <button class="button primary" type="submit">Login Securely</button>
+    </form>
+  </section>
+
+  <section id="dashboard" hidden>
+    <div class="grid two">
+      <section class="card">
+        <h2>Add Client Logo</h2>
+        <form id="clientForm">
+          <label>Client Name
+            <input name="name" required maxlength="100" placeholder="Example Client Pvt Ltd">
+          </label>
+          <label>Client Website URL
+            <input name="url" type="url" required placeholder="https://example.com">
+          </label>
+          <label>Upload Logo Image
+            <input name="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <small>PNG, JPG, WEBP or GIF. Maximum 2 MB.</small>
+          </label>
+          <p class="or">OR</p>
+          <label>Logo Image URL
+            <input name="logoUrl" type="url" placeholder="https://example.com/logo.png">
+          </label>
+          <button class="button primary" type="submit">Add Client Logo</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Add UGC Content</h2>
+        <form id="ugcForm">
+          <label>UGC Title
+            <input name="title" required maxlength="140" placeholder="Client Name — UGC Reel 01">
+          </label>
+          <label>Category
+            <input name="category" maxlength="80" value="UGC Reel">
+          </label>
+          <label>Upload Video
+            <input name="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+            <small>MP4, WEBM or MOV. Maximum 200 MB.</small>
+          </label>
+          <p class="or">OR</p>
+          <label>Video URL
+            <input name="videoUrl" type="url" placeholder="https://example.com/video.mp4">
+          </label>
+          <label>Poster Image URL (optional)
+            <input name="posterUrl" type="url" placeholder="https://example.com/poster.jpg">
+          </label>
+          <button class="button primary" type="submit">Add UGC Video</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="grid two">
+      <section class="card">
+        <h2>Admin-Added Clients</h2>
+        <div id="clientList" class="item-list"></div>
+      </section>
+      <section class="card">
+        <h2>Admin-Added UGC</h2>
+        <div id="ugcList" class="item-list"></div>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>

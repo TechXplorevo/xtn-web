@@ -1,0 +1,1 @@
+{"description":"XTN — Xplorevo Tech Network website with secured admin CMS for client logos and UGC content.","engines":{"node":">=18"},"main":"server.js","name":"xtn-website","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
