@@ -20,6 +20,9 @@ const CLIENTS = [
   { name:"Dairy Dictionaries",      img:"assets/clients/dairy.webp",      url:"https://jobs.dairydictionary.com/" },
   { name:"LearnTech Counselling",   img:"assets/clients/learntech.webp",  url:"https://learntechcounselling.netlify.app/" },
   { name:"RebelMediaHQ",            img:"assets/clients/rebel.webp",     url:"https://rebelmediahq.online/" },
+  { name:"AI Vidya Academy",        img:"assets/clients/ai-vidya-academy.webp", url:"" },
+  { name:"Global CXO Awards",       img:"assets/clients/global-cxo-awards.webp", url:"" },
+  { name:"RiVirtual",               img:"assets/clients/rivirtual.webp",  url:"" },
 ];
 
 /* The nine domains (services slider) */
@@ -68,7 +71,9 @@ const TESTIMONIALS = [
 
 /* ---------- 2) RENDER ---------- */
 const escHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const clientCard = c => `<a href="${escHtml(c.url)}" target="_blank" rel="noopener" aria-label="${escHtml(c.name)} website"><img loading="lazy" decoding="async" src="${escHtml(c.img)}" alt="${escHtml(c.name)} logo"><span>${escHtml(c.name)}</span></a>`;
+const clientCard = c => c.url
+  ? `<a href="${escHtml(c.url)}" target="_blank" rel="noopener" aria-label="${escHtml(c.name)} website"><img loading="lazy" decoding="async" src="${escHtml(c.img)}" alt="${escHtml(c.name)} logo"><span>${escHtml(c.name)}</span></a>`
+  : `<div class="client-static"><img loading="lazy" decoding="async" src="${escHtml(c.img)}" alt="${escHtml(c.name)} logo"><span>${escHtml(c.name)}</span></div>`;
 function renderClients(extra = []) {
   const added = Array.isArray(extra) ? extra.filter(c => c && c.name && c.img && c.url) : [];
   document.getElementById("clientsRow").innerHTML = CLIENTS.concat(added).map(clientCard).join("");

@@ -51,9 +51,9 @@ img{max-width:100%}
 .clients-band{background:#fff;padding:26px 5vw;border-bottom:1px solid var(--line)}
 .band-label{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--muted);margin-bottom:14px;font-weight:600}
 .clients-row{display:flex;gap:18px;flex-wrap:wrap}
-.clients-row a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);background:#fff;min-width:118px;transition:.25s}
+.clients-row a,.clients-row .client-static{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);background:#fff;min-width:118px;transition:.25s}
 .clients-row a:hover{transform:translateY(-3px);border-color:var(--blue)}
-.clients-row img{width:64px;height:64px;object-fit:contain}
+.clients-row img{width:96px;height:64px;object-fit:contain}
 .clients-row span{font-size:.82rem;font-weight:600;color:var(--ink);text-align:center}
 .clients-row.big a{min-width:150px;padding:18px}
 .clients-row.big img{width:84px;height:84px}
@@ -202,7 +202,7 @@ footer{background:#000;color:#c6c6c6;padding:52px 5vw 0;line-height:1.75}
   .hero-actions .btn{flex:1;text-align:center}
   /* Clients: one swipeable row instead of a tall wrap */
   .clients-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
-  .clients-row a{flex:0 0 auto}
+  .clients-row a,.clients-row .client-static{flex:0 0 auto}
   /* Showcase cards narrower on phones */
   .showcase-track figure{flex-basis:200px}
   /* Services slider: arrows overlay the edges, cards full width */
