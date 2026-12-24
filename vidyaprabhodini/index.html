@@ -175,9 +175,10 @@ section[id]{scroll-margin-top:92px}
 /* Hero */
 .hero{background:var(--pale)}
 .hero-in{
-  display:grid;grid-template-columns:minmax(360px,.98fr) minmax(0,1.02fr);
-  align-items:center;gap:36px;padding-top:44px;padding-bottom:48px;
+  display:grid;grid-template-columns:minmax(350px,.86fr) minmax(0,1.14fr);
+  align-items:start;gap:48px;padding-top:48px;padding-bottom:52px;
 }
+.hero-copy{padding-top:10px}
 .hero h1{
   max-width:640px;margin:16px 0 0;padding-bottom:.24em;color:var(--navy);
   font-family:"Tiro Devanagari Marathi",Georgia,"Times New Roman",serif;
@@ -223,11 +224,15 @@ section[id]{scroll-margin-top:92px}
 .hero-checks{margin-top:18px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero-actions .btn{min-height:48px;padding-left:22px;padding-right:22px}
-.hero-card{width:100%;justify-self:stretch;overflow:hidden;display:flex;flex-direction:column}
-.hero-photo{
-  width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:center 18%;background:#111;
+.hero-card{
+  width:100%;max-width:448px;justify-self:start;overflow:hidden;
+  display:flex;flex-direction:column;border-radius:24px;
+  box-shadow:0 24px 48px rgba(15,23,43,.14),0 4px 14px rgba(15,23,43,.06);
 }
-.hero-card-body{display:flex;align-items:center;gap:18px;padding:16px 22px 18px;margin-top:auto}
+.hero-photo{
+  width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;object-position:center top;background:#111;
+}
+.hero-card-body{display:flex;align-items:center;gap:18px;padding:18px 22px 20px;margin-top:auto;background:#fff}
 .hero-card-name{
   color:var(--navy);font-family:var(--font-head);font-size:19px;font-weight:800;line-height:1.3;
 }
@@ -250,8 +255,10 @@ section[id]{scroll-margin-top:92px}
   font-size:14.5px;font-weight:700;letter-spacing:.02em;line-height:1.4;white-space:nowrap;
 }
 .ticker-group li::after{content:"✦";color:#c7d2fe;font-size:10px;line-height:1}
-.ticker-track{animation:ticker-left-to-right 58s linear infinite;will-change:transform}
-.ticker:hover .ticker-track,.ticker:active .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-track{animation:ticker-left-to-right 26s linear infinite;will-change:transform}
+/* JS drives the marquee frame-by-frame so it moves on every phone,
+   with no hover/touch pause and regardless of animation settings. */
+.ticker-track.js-driven{animation:none}
 @keyframes ticker-left-to-right{
   from{transform:translate3d(-50%,0,0)}
   to{transform:translate3d(0,0,0)}
@@ -494,8 +501,6 @@ section[id]{scroll-margin-top:92px}
 @keyframes pill-pop{0%{transform:scale(.82)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 .js .reveal.in .checks li:nth-child(3){transition-delay:.21s}
 .hero-card{position:relative}
-.hero-card.in{animation:founder-float 6s ease-in-out 1.2s infinite alternate}
-@keyframes founder-float{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 .hero-card::after{
   content:"";position:absolute;top:0;bottom:0;left:-80%;width:45%;z-index:3;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
@@ -534,11 +539,15 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
 .contact-card:hover .icon-circle,.why-card:hover .icon-circle{transform:scale(1.08)}
 
 /* Founder section: photo left, text right */
-.founder-panel{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.founder-panel{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
 .founder-panel .founder-quote{margin-top:18px;font-size:clamp(19px,2.4vw,23px)}
-.founder-photo-card{overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
-.founder-photo-card img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:center 18%}
-.founder-plate{padding:14px 20px 16px}
+.founder-photo-card{
+  width:100%;max-width:420px;justify-self:start;overflow:hidden;background:#fff;
+  border:1px solid var(--border);border-radius:24px;
+  box-shadow:0 24px 48px rgba(15,23,43,.14),0 4px 14px rgba(15,23,43,.06);
+}
+.founder-photo-card img{width:100%;height:auto;aspect-ratio:1/1.02;object-fit:cover;object-position:center top}
+.founder-plate{padding:16px 22px 18px;background:#fff}
 .founder-plate .hero-card-name{font-size:18px}
 
 /* Mobile action bar */
@@ -552,7 +561,9 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
 @media (max-width:860px){
   .section{padding:42px 0}
   .hero-in{grid-template-columns:1fr;gap:26px;padding-top:36px;padding-bottom:40px}
-  .hero-card{max-width:560px}
+  .hero-card{max-width:448px;justify-self:start}
+  .hero-copy{padding-top:0}
+  .founder-photo-card{max-width:420px}
   .course-grid,.student-card{grid-template-columns:1fr}
   .why-grid{grid-template-columns:repeat(2,1fr)}
   .founder-panel{grid-template-columns:1fr;gap:28px}
@@ -584,8 +595,18 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
   .hero h1{font-size:32px;margin-top:14px}
   #backTop{bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .hero-actions .btn{flex:1 1 150px;padding-left:14px;padding-right:14px}
-  .hero-card-body{padding:14px 18px 16px}
-  .hero-card-call{display:none}
+  /* Founder card compact on mobile: photo left, name plate right, text below. */
+  .hero-card{flex-direction:row;max-width:none;width:100%}
+  .hero-photo{width:132px;flex:none;aspect-ratio:1/1.1}
+  .hero-card-body{
+    flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:6px;padding:14px 16px;margin-top:0;
+  }
+  .hero-card-name{font-size:17px}
+  .hero-card-role{font-size:12.5px}
+  .hero-card-call{margin-left:0;text-align:left}
+  .hero-card-call span{display:none}
+  .hero-card-call a{font-size:14px}
   .section{padding:36px 0}
   .section-head{margin-bottom:20px}
   .course-card{padding:22px 18px}
@@ -599,6 +620,10 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
   .video-muted{top:10px;right:10px}
   .video-duration{left:10px;bottom:10px}
   .founder-panel{padding:24px 18px;gap:18px}
+  .founder-photo-card{display:flex;max-width:none;width:100%}
+  .founder-photo-card img{width:132px;flex:none;aspect-ratio:1/1.1}
+  .founder-plate{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:14px 16px}
+  .founder-plate .hero-card-name{font-size:17px}
   .student-left,.student-right{padding:24px 18px}
   .contact-grid{gap:12px}
   .contact-card{padding:18px 16px}
@@ -641,14 +666,18 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
     animation-iteration-count:1 !important;
     transition-duration:.01ms !important;
   }
-  .ticker-track{animation:none;transform:none;width:100%}
-  .ticker-group{flex-wrap:wrap;justify-content:center}
-  .ticker-group:not(:first-child){display:none}
-  .ticker-group li{padding-top:11px;padding-bottom:11px}
+  /* The blue marquee keeps moving even with reduced-motion /
+     animations-off settings, as explicitly requested. */
+  .ticker .ticker-track{
+    animation-name:ticker-left-to-right !important;
+    animation-duration:26s !important;
+    animation-timing-function:linear !important;
+    animation-iteration-count:infinite !important;
+  }
+  .ticker .ticker-track.js-driven{animation:none !important}
   .loader-bar i{animation:none;width:100%}
   .hero h1.typed .brush-underline path{animation:none;stroke-dashoffset:0}
   .type-caret{display:none}
-  .hero-card.in{animation:none}
   .js .hero-copy>*{opacity:1 !important;transform:none !important}
   .js .reveal,.js .reveal .chips span,.js .reveal .checks li{opacity:1 !important;transform:none !important}
 }
@@ -745,6 +774,14 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
   <div class="ticker" id="ticker" aria-label="स्थापना २०११, इयत्ता ५ वी ते १२ वी, १००% निकाल, मुरूड, इंग्लिश सायन्स मॅथ्स, स्पर्धा परीक्षा">
     <div class="ticker-track" id="tickerTrack">
       <ul class="ticker-group">
+        <li data-mr="स्थापना २०११" data-en="Since 2011">स्थापना २०११</li>
+        <li data-mr="इयत्ता ५ वी – १२ वी" data-en="Standards 5–12">इयत्ता ५ वी – १२ वी</li>
+        <li data-mr="१००% निकाल" data-en="100% Results">१००% निकाल</li>
+        <li data-mr="मुरूड" data-en="Murud">मुरूड</li>
+        <li data-mr="इंग्लिश · सायन्स · मॅथ्स" data-en="English · Science · Maths">इंग्लिश · सायन्स · मॅथ्स</li>
+        <li data-mr="स्पर्धा परीक्षा" data-en="Competitive Exams">स्पर्धा परीक्षा</li>
+      </ul>
+      <ul class="ticker-group" aria-hidden="true">
         <li data-mr="स्थापना २०११" data-en="Since 2011">स्थापना २०११</li>
         <li data-mr="इयत्ता ५ वी – १२ वी" data-en="Standards 5–12">इयत्ता ५ वी – १२ वी</li>
         <li data-mr="१००% निकाल" data-en="100% Results">१००% निकाल</li>
@@ -1063,17 +1100,35 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
   try { lang = sessionStorage.getItem("vp-lang") || "mr"; } catch(e) {}
   if (lang !== "en") lang = "mr";
 
-  /* Duplicate the ticker enough for a seamless, slow left-to-right drift. */
+  /* Blue marquee: driven frame-by-frame in JS so it always moves
+     left-to-right on load — no hover/touch pause, and it keeps moving
+     even when the phone has animations / reduced-motion turned on.
+     CSS animation above is only the no-JS fallback. */
   var ticker = document.getElementById("ticker");
   var tickerTrack = document.getElementById("tickerTrack");
   if (ticker && tickerTrack && tickerTrack.firstElementChild) {
     var originalGroup = tickerTrack.firstElementChild;
-    for (var i = 0; i < 3; i++) {
+    while (tickerTrack.children.length < 6) {
       var clone = originalGroup.cloneNode(true);
       clone.setAttribute("aria-hidden","true");
       tickerTrack.appendChild(clone);
     }
     ticker.classList.add("is-moving");
+    tickerTrack.classList.add("js-driven");
+    var tickerOffset = null;
+    var tickerLastTs = null;
+    var tickerFrame = function(ts){
+      var groupWidth = originalGroup.offsetWidth || 1;
+      if (tickerOffset === null) tickerOffset = -groupWidth;
+      if (tickerLastTs === null) tickerLastTs = ts;
+      var dt = Math.min(ts - tickerLastTs, 100);
+      tickerLastTs = ts;
+      tickerOffset += dt * 0.034; /* ~34px per second, slight and smooth */
+      while (tickerOffset >= 0) tickerOffset -= groupWidth;
+      tickerTrack.style.transform = "translate3d(" + tickerOffset + "px,0,0)";
+      window.requestAnimationFrame(tickerFrame);
+    };
+    window.requestAnimationFrame(tickerFrame);
   }
 
   /* Typing headline: thinner-bold calligraphy typed in with a blinking caret,
