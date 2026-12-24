@@ -15,7 +15,7 @@
   }
   document.querySelectorAll('a[href$="XTN-Corporate-Brochure.pdf"]').forEach(function (link) {
     link.addEventListener("click", function (e) {
-      if (!/\.github\.io$/.test(location.hostname)) return; // real file elsewhere
+      if (!/\.(github\.io|netlify\.app)$/.test(location.hostname)) return; // real file elsewhere
       e.preventDefault();
       if (window.XTN_BROCHURE_B64) { downloadBlob(); return; }
       var s = document.createElement("script");

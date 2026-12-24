@@ -4,7 +4,7 @@
    embedded background videos and plays them from blob URLs. Everywhere else
    it does nothing — the real local files play. */
 (function () {
-  if (!/\.github\.io$/.test(location.hostname)) return;
+  if (!/\.(github\.io|netlify\.app)$/.test(location.hostname)) return;
   var s = document.createElement("script");
   s.src = "assets/vid-data.js";
   s.onload = function () {

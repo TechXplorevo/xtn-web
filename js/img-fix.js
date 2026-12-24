@@ -6,7 +6,8 @@
    later (MutationObserver). On every other host (Netlify, custom domain, local)
    it does nothing: the real image files are used. */
 (function () {
-  if (!/\.github\.io$/.test(location.hostname)) return;
+  var embeddedHost = /\.(github\.io|netlify\.app)$/.test(location.hostname);
+  function activate() {
   var s = document.createElement("script");
   s.src = /team\.html$/.test(location.pathname) ? "assets/team-data.js" : "assets/img-data.js";
   s.onload = function () {
@@ -27,4 +28,10 @@
     }).observe(document.documentElement, { childList: true, subtree: true });
   };
   document.head.appendChild(s);
+  }
+  if (embeddedHost) { activate(); return; }
+  var probe = new Image();
+  probe.onload = function () { if (!probe.naturalWidth) activate(); };
+  probe.onerror = activate;
+  probe.src = "assets/clients/veripeers.webp";
 })();
