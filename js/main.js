@@ -302,6 +302,17 @@ function startShowcaseGlide(){
   } else start();
 })();
 
+/* Reveal-on-scroll animation (services, Why Trust, photos, cells) */
+(function(){
+  const els = document.querySelectorAll(".reveal,.svc-card,.stack-panel,.cell,.section-head,.badges-row figure");
+  els.forEach((el,i)=>{ el.classList.add("reveal"); el.style.transitionDelay = ((i % 3) * 90) + "ms"; });
+  if (!("IntersectionObserver" in window)) { els.forEach(el=>el.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+})();
+
 /* Efficiency: background videos play only while on screen. */
 (function(){
   const vids = document.querySelectorAll(".hero-video,.band-video");
