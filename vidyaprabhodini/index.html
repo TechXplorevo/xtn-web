@@ -10,7 +10,7 @@
 <title>विद्याप्रबोधिनी क्लासेस, मुरूड | Vidyaprabhodini Classes Murud</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --indigo:#4f39f6;
@@ -178,10 +178,40 @@ section[id]{scroll-margin-top:92px}
   align-items:center;gap:36px;padding-top:44px;padding-bottom:48px;
 }
 .hero h1{
-  max-width:640px;margin:16px 0 0;color:var(--navy);font-family:var(--font-head);
-  font-size:clamp(30px,4.5vw,44px);font-weight:800;line-height:1.3;letter-spacing:0;
+  max-width:640px;margin:16px 0 0;padding-bottom:.24em;color:var(--navy);
+  font-family:"Tiro Devanagari Marathi",Georgia,"Times New Roman",serif;
+  font-size:clamp(34px,4.2vw,46px);font-weight:400;font-style:italic;
+  line-height:1.48;letter-spacing:0;
 }
-.hero h1 .highlight{color:var(--indigo)}
+.hero h1 .write-line{display:block}
+.hero h1 .write-line-2{
+  position:relative;display:inline-block;color:var(--indigo);
+}
+.hero h1 .brush-underline{
+  position:absolute;left:0;bottom:-.16em;width:100%;height:.26em;overflow:visible;pointer-events:none;
+}
+.hero h1 .brush-underline path{
+  fill:none;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;
+}
+.hero h1 .brush-main{stroke:var(--indigo);stroke-width:3.4}
+.hero h1 .brush-accent{stroke:#f59e0b;stroke-width:1.4;opacity:.55}
+/* Handwriting reveal: added by JS after the loader, replayed on language switch.
+   Without JS (or with reduced motion) the headline and underline are fully visible. */
+.hero h1.is-writing .write-line{
+  animation:headline-write .9s cubic-bezier(.45,.05,.35,1) both;
+}
+.hero h1.is-writing .write-line-2{animation-delay:.85s}
+.hero h1.is-writing .brush-underline path{
+  animation:brush-draw .55s cubic-bezier(.45,.05,.35,1) 1.72s both;
+}
+@keyframes headline-write{
+  from{clip-path:inset(-.3em 102% -.3em -.05em);opacity:.35}
+  to{clip-path:inset(-.3em -.08em -.3em -.05em);opacity:1}
+}
+@keyframes brush-draw{
+  from{stroke-dashoffset:100}
+  to{stroke-dashoffset:0}
+}
 .hero-sub{max-width:600px;margin:12px 0 0;color:var(--slate);font-size:16px}
 .hero-checks{margin-top:18px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -213,7 +243,7 @@ section[id]{scroll-margin-top:92px}
   font-size:14.5px;font-weight:700;letter-spacing:.02em;line-height:1.4;white-space:nowrap;
 }
 .ticker-group li::after{content:"✦";color:#c7d2fe;font-size:10px;line-height:1}
-.ticker.is-moving .ticker-track{animation:ticker-left-to-right 44s linear infinite;will-change:transform}
+.ticker.is-moving .ticker-track{animation:ticker-left-to-right 58s linear infinite;will-change:transform}
 .ticker:hover .ticker-track,.ticker:active .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
 @keyframes ticker-left-to-right{
   from{transform:translate3d(-50%,0,0)}
@@ -464,7 +494,7 @@ section[id]{scroll-margin-top:92px}
   .btn-header{grid-area:student;min-height:44px;padding:9px 13px;font-size:14.5px}
   .btn-header .btn-arrow{display:none}
   .hero-in{padding-top:28px;padding-bottom:32px;gap:22px}
-  .hero h1{font-size:32px;margin-top:14px}
+  .hero h1{font-size:34px;margin-top:14px}
   .hero-actions .btn{flex:1 1 150px;padding-left:14px;padding-right:14px}
   .hero-card-body{padding:14px 18px 16px}
   .hero-card-call{display:none}
@@ -502,7 +532,7 @@ section[id]{scroll-margin-top:92px}
 @media (max-width:430px){
   .brand-name{font-size:15.5px}
   .btn-header{padding-left:12px;padding-right:12px}
-  .hero h1{font-size:30px}
+  .hero h1{font-size:31px}
   .hero-actions{flex-direction:column;gap:10px;margin-top:18px}
   .hero-actions .btn{flex:0 0 auto;width:100%;min-height:48px}
   .why-card h3{font-size:15.5px}
@@ -525,6 +555,8 @@ section[id]{scroll-margin-top:92px}
   .ticker.is-moving .ticker-group:not(:first-child){display:none}
   .ticker-group li{padding-top:11px;padding-bottom:11px}
   .loader-bar i{animation:none;width:100%}
+  .hero h1.is-writing .write-line{animation:none;clip-path:none;opacity:1}
+  .hero h1.is-writing .brush-underline path{animation:none;stroke-dashoffset:0}
   .js .reveal,.js .reveal .chips span,.js .reveal .checks li{opacity:1 !important;transform:none !important}
 }
 </style>
@@ -576,7 +608,7 @@ section[id]{scroll-margin-top:92px}
     <div class="wrap hero-in">
       <div class="reveal hero-reveal">
         <span class="pill" data-mr="विद्याप्रबोधिनी क्लासेस · इयत्ता ५ वी ते १२ वी" data-en="Vidyaprabhodini Classes · Standards 5 to 12">विद्याप्रबोधिनी क्लासेस · इयत्ता ५ वी ते १२ वी</span>
-        <h1 data-mr-html="येथे फक्त शिकवले जात नाही, तर <span class=&quot;highlight&quot;>घडवले</span> सुद्धा जाते." data-en-html="Here, students are not just taught — they are <span class=&quot;highlight&quot;>shaped</span>.">येथे फक्त शिकवले जात नाही, तर <span class="highlight">घडवले</span> सुद्धा जाते.</h1>
+        <h1 id="heroHeadline"><span class="write-line">येथे फक्त शिकवले जात नाही, तर</span><span class="write-line write-line-2">घडवले सुद्धा जाते.<svg class="brush-underline" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="brush-accent" pathLength="100" d="M4 10 C 80 6, 190 12, 296 7"/><path class="brush-main" pathLength="100" d="M3 7 C 75 2, 185 10, 297 4"/></svg></span></h1>
         <p class="hero-sub" data-mr="इंग्लिश, सायन्स, मॅथ्स आणि स्पर्धा परीक्षा तयारी — मुरूडमध्ये एकाच ठिकाणी." data-en="English, Science, Maths and competitive exam preparation — in one place in Murud.">इंग्लिश, सायन्स, मॅथ्स आणि स्पर्धा परीक्षा तयारी — मुरूडमध्ये एकाच ठिकाणी.</p>
 
         <ul class="checks hero-checks">
@@ -939,6 +971,21 @@ section[id]{scroll-margin-top:92px}
     ticker.classList.add("is-moving");
   }
 
+  /* Calligraphy headline: writes in after the loader, replays on language switch. */
+  var headline = document.getElementById("heroHeadline");
+  var headlineReady = false;
+  var brushSvg = '<svg class="brush-underline" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="brush-accent" pathLength="100" d="M4 10 C 80 6, 190 12, 296 7"/><path class="brush-main" pathLength="100" d="M3 7 C 75 2, 185 10, 297 4"/></svg>';
+  var headlineHtml = {
+    mr:'<span class="write-line">येथे फक्त शिकवले जात नाही, तर</span><span class="write-line write-line-2">घडवले सुद्धा जाते.' + brushSvg + '</span>',
+    en:'<span class="write-line">Here, students are not just taught —</span><span class="write-line write-line-2">they are shaped.' + brushSvg + '</span>'
+  };
+  function playHeadline(){
+    if (!headline || reduced) return;
+    headline.classList.remove("is-writing");
+    void headline.offsetWidth;
+    headline.classList.add("is-writing");
+  }
+
   function renderRole(){
     document.getElementById("roleStudent").setAttribute("aria-pressed", String(role === "student"));
     document.getElementById("roleTeacher").setAttribute("aria-pressed", String(role === "teacher"));
@@ -960,6 +1007,11 @@ section[id]{scroll-margin-top:92px}
       el.innerHTML = el.getAttribute("data-" + lang + "-html");
     });
 
+    if (headline) {
+      headline.innerHTML = headlineHtml[lang];
+      if (headlineReady) playHeadline();
+    }
+
     document.getElementById("langMr").setAttribute("aria-pressed", String(lang === "mr"));
     document.getElementById("langEn").setAttribute("aria-pressed", String(lang === "en"));
     renderRole();
@@ -979,6 +1031,8 @@ section[id]{scroll-margin-top:92px}
   function dismissLoader(){
     if (!loader || loader.classList.contains("done")) return;
     loader.classList.add("done");
+    headlineReady = true;
+    playHeadline();
     startReveals();
     document.body.style.overflow = "";
     try { sessionStorage.setItem("vp-loader-seen","1"); } catch(e) {}
@@ -989,6 +1043,8 @@ section[id]{scroll-margin-top:92px}
 
   if (!loader || loaderSeen) {
     if (loader) loader.remove();
+    headlineReady = true;
+    playHeadline();
     startReveals();
   } else if (reduced) {
     window.setTimeout(dismissLoader, 700);
