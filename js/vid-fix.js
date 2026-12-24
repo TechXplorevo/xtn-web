@@ -21,7 +21,7 @@
           v.removeAttribute("poster");
           v.src = URL.createObjectURL(b);
           v.load();
-          if (v.hasAttribute("autoplay")) {
+          if (v.hasAttribute("autoplay") || v.classList.contains("band-video") || v.classList.contains("hero-video")) {
             var tryPlay = function () { var pr = v.play(); if (pr) pr.catch(function () {}); };
             tryPlay();
             /* Below-the-fold background videos can be held back by the browser;

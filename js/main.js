@@ -38,6 +38,126 @@ const SERVICES = [
   { n:"09", t:"Social Media Management", d:"Strategy, content planning and day-to-day management of your social presence.", tags:["Strategy","Content Planning","Management","Campaigns"] },
 ];
 
+/* YouTube videos (Drive-hosted, user-supplied folders 24 Dec 2026) — shown FIRST
+   in the showcase with Drive thumbnails; click opens the video player. */
+const YT_VIDEOS = [
+  [
+    "1FLSkoR_gH4HLF8yYv8EYR7IRgKmxraVM",
+    "AI Solutions",
+    "YouTube Video \u2014 YourWebsite.io"
+  ],
+  [
+    "1YUFlBObBRuvLVRaJaNv6jA2pVNh_6HAr",
+    "10X Website Audit",
+    "YouTube Video \u2014 YourWebsite.io"
+  ],
+  [
+    "1pq1BfpBWFwhRUfTAcgqCovVk_nQOGy7w",
+    "Design",
+    "YouTube Video \u2014 YourWebsite.io"
+  ],
+  [
+    "1PDPJyGV-JHUX65_piIZXRWQn6lp0581Z",
+    "Development",
+    "YouTube Video \u2014 YourWebsite.io"
+  ],
+  [
+    "1hCvFRV_5RRRHBcjKm77kusS82VCjgpEF",
+    "Growth Solutions",
+    "YouTube Video \u2014 YourWebsite.io"
+  ],
+  [
+    "1l80YKmrPsMKiglGnU__XjltBOVxnHIua",
+    "Technology",
+    "YouTube Video \u2014 YourWebsite.io"
+  ],
+  [
+    "1Ds1seljR4mszDqebK_XHqq8jUUUkOdiW",
+    "Website Solutions",
+    "YouTube Video \u2014 YourWebsite.io"
+  ],
+  [
+    "1xG34K8pYoDBXoYTjIxhwCX2yJrnU_CvI",
+    "YourWebsite \u2014 Professional",
+    "YouTube Video \u2014 YourWebsite.io"
+  ],
+  [
+    "1oQOG7GOthy5MN9HxuELN0wSutj6pnxI-",
+    "Accessibility",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1Vub1xqf2NvQ6DiDfbuzAkvNnkg7GR_BZ",
+    "Agentic Testing",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1GBQvFGEOa0V-Oq0cl8fOyrknZEqYgRSc",
+    "AI LLM Testing",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1PMODSZmtXh5mFsd6bYfPkrO5TgEmOErF",
+    "API Security",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1Mmf5dPKIaqMb7hhErKH1sr6Yq_0MeqS0",
+    "Copilot code",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1oX7gkEfNtB23ne2d0aXG6YxD0TovJz84",
+    "Mobile App Testing",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1en6JylPO_eoyMWQJG-437_RPLTPxZSzA",
+    "NEW ONE",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1n83g7d0qHCUBf-j-SZFxZRioagIllBbA",
+    "No AQ Team",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1htCjhZa1-Tx_2o_Tw-ao-5_X8oSedxVF",
+    "Penetration Testing",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1lCJLOt1xnQYLAGjAJWsB5beK0A3QO6Ne",
+    "Playwright",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "19TrybTqPuS-ukgkyOBBjZ-VTkgWr5N_Q",
+    "Quality Engineering Retainer",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "17rTsUi22g8Mifgf4_3ncEpNJFX58U5QF",
+    "Revenue leads",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1u-01zc6gbHLHgtCQ80EhRBVSvbZUGeWO",
+    "social media ad spend",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1xLt-RnmFVBPmxkHpoMl1xQFhw_YiO2hF",
+    "Vibe coding",
+    "YouTube Video \u2014 iTester"
+  ],
+  [
+    "1TgvyhcVB5kSrBEjGxSGvUtO2FiNFsbQd",
+    "Website Lead funnel",
+    "YouTube Video \u2014 iTester"
+  ]
+];
+
 /* ONE showcase: all 15 videos, stored LOCALLY in assets/ugc/.
    Posters for the 10 Drive-sourced videos are the Drive's own thumbnails (assets/drive/). */
 const VIDEOS = [
@@ -58,15 +178,15 @@ const VIDEOS = [
   ["ai-film-7","assets/ugc/ai-film-7.webp","Signal Bloom","Brand Reel"],
 ];
 
-/* Testimonials: verbatim, with the role labels published on xplorevo.tech */
+/* Testimonials from xplorevo.tech, lightly trimmed for length (meaning preserved) */
 const TESTIMONIALS = [
-  { img:"assets/clients/xplorevo.webp", name:"Xplorevo Pvt Ltd", role:"Partner Organization", text:"XTN XplorevoTech Network has been instrumental in strengthening the digital and execution capabilities of Xplorevo initiatives. Their structured approach, technical clarity, and commitment to quality delivery reflect a strong foundation of innovation and leadership.", by:"Team Xplorevo" },
-  { img:"assets/clients/ecell.webp", name:"E-Cell MESWCOE, Pune", role:"Innovation Partner", text:"XTN has played a vital role in supporting our innovation and entrepreneurial initiatives. Their technical guidance, platform structuring, and event coordination support added strong value to our ecosystem. We appreciate their professionalism and student-driven execution model.", by:"E-Cell Coordination Team, MESWCOE Pune" },
-  { img:"assets/clients/dasvande.webp", name:"Dasvande Technologies", role:"Technology Client", text:"Working with XTN XplorevoTech Network was a seamless experience. Their team demonstrated strong technical expertise, structured execution, and clear communication throughout the project lifecycle. The delivery was timely and aligned perfectly with our business requirements.", by:"Team Dasvande Technologies" },
-  { img:"assets/clients/gramintech.webp", name:"Gramintech Foundation", role:"Non-Profit Client", text:"The XTN team delivered a structured and impactful digital presence for our organization. Their approach combined technology with clarity, ensuring our mission and activities were effectively represented online. Their support and execution standards were commendable.", by:"Gramintech Foundation Team" },
-  { img:"assets/clients/dairy.webp", name:"Dairy Dictionaries", role:"Platform Client", text:"XTN provided us with a clean, well-structured, and performance-driven digital solution. Their understanding of user experience and backend architecture helped us streamline our platform effectively. The team was responsive, detail-oriented, and focused on long-term scalability.", by:"Management, Dairy Dictionaries" },
-  { img:"assets/clients/learntech.webp", name:"LearnTech Counselling", role:"EdTech Client", text:"XTN understood our operational needs and transformed them into a practical, user-friendly digital solution. Their ability to align technology with educational consulting requirements made the collaboration highly productive. We look forward to continued association.", by:"LearnTech Counselling" },
-  { img:"assets/clients/rebel.webp", name:"RebelMediaHQ", role:"Media & Marketing Client", text:"Working with Xplorevo Tech Network (XTN) was a seamless experience. Their team understood our vision, delivered a modern and responsive website, and maintained clear communication throughout the project. We highly recommend XTN for startups looking for reliable technology partners.", by:"Team RebelMediaHQ" },
+  { img:"assets/clients/xplorevo.webp", name:"Xplorevo Pvt Ltd", role:"Partner Organization", text:"XTN strengthened our digital and execution capabilities — structured approach, technical clarity, and real commitment to quality delivery.", by:"Team Xplorevo" },
+  { img:"assets/clients/ecell.webp", name:"E-Cell MESWCOE, Pune", role:"Innovation Partner", text:"XTN's technical guidance, platform structuring and event support added strong value to our ecosystem. Professional, student-driven execution.", by:"E-Cell Coordination Team, MESWCOE Pune" },
+  { img:"assets/clients/dasvande.webp", name:"Dasvande Technologies", role:"Technology Client", text:"A seamless experience — strong expertise, structured execution, clear communication, and timely delivery aligned to our requirements.", by:"Team Dasvande Technologies" },
+  { img:"assets/clients/gramintech.webp", name:"Gramintech Foundation", role:"Non-Profit Client", text:"XTN built us a structured, impactful digital presence that represents our mission clearly online. Commendable execution standards.", by:"Gramintech Foundation Team" },
+  { img:"assets/clients/dairy.webp", name:"Dairy Dictionaries", role:"Platform Client", text:"A clean, performance-driven solution. Their UX and backend understanding streamlined our platform — responsive and focused on long-term scale.", by:"Management, Dairy Dictionaries" },
+  { img:"assets/clients/learntech.webp", name:"LearnTech Counselling", role:"EdTech Client", text:"XTN turned our operational needs into a practical, user-friendly solution aligned with education consulting. A highly productive collaboration.", by:"LearnTech Counselling" },
+  { img:"assets/clients/rebel.webp", name:"RebelMediaHQ", role:"Media & Marketing Client", text:"XTN understood our vision and delivered a modern, responsive website with clear communication throughout. Highly recommended for startups.", by:"Team RebelMediaHQ" },
 ];
 
 /* ---------- 2) RENDER ---------- */
@@ -76,7 +196,9 @@ const clientCard = c => c.url
   : `<div class="client-static"><img loading="lazy" decoding="async" src="${escHtml(c.img)}" alt="${escHtml(c.name)} logo"><span>${escHtml(c.name)}</span></div>`;
 function renderClients(extra = []) {
   const added = Array.isArray(extra) ? extra.filter(c => c && c.name && c.img && c.url) : [];
-  document.getElementById("clientsRow").innerHTML = CLIENTS.concat(added).map(clientCard).join("");
+  const cards = CLIENTS.concat(added).map(clientCard).join("");
+  /* Duplicated once for the seamless left-to-right glide (CSS clientsGlide). */
+  document.getElementById("clientsRow").innerHTML = cards + cards.replaceAll("<a ", '<a tabindex="-1" aria-hidden="true" ');
 }
 /* "Our Clients" renders ONCE — in the band at the top of the page.
    Admin-added clients are loaded from the VPS CMS API below when available. */
@@ -93,8 +215,10 @@ const hostedSrc = f => f.startsWith("client-reel")
   ? `https://harshu-graphics.netlify.app/client-reels/${f}.mp4`
   : `https://harshu-graphics.netlify.app/films/${f}.mp4`;
 function renderVideos(extra = []) {
-  const builtIn = VIDEOS.map(([f,p,t,c]) =>
-    `<figure><video controls preload="none" poster="${p}"><source src="assets/ugc/${f}.mp4" type="video/mp4"><source src="${hostedSrc(f)}" type="video/mp4"></video><figcaption><strong>${t}</strong><span>${c}</span></figcaption></figure>`);
+  const yt = YT_VIDEOS.map(([id,t,c]) =>
+    `<figure class="yt-card"><a class="yt-thumb" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" aria-label="Watch ${escHtml(t)}"><img loading="lazy" decoding="async" src="https://drive.google.com/thumbnail?id=${id}&sz=w640" alt="${escHtml(t)} thumbnail"><span class="yt-play"><i>▶</i></span></a><figcaption><strong>${escHtml(t)}</strong><span>${escHtml(c)}</span></figcaption></figure>`);
+  const builtIn = yt.concat(VIDEOS.map(([f,p,t,c]) =>
+    `<figure><video controls preload="none" poster="${p}"><source src="assets/ugc/${f}.mp4" type="video/mp4"><source src="${hostedSrc(f)}" type="video/mp4"></video><figcaption><strong>${t}</strong><span>${c}</span></figcaption></figure>`));
   const added = (Array.isArray(extra) ? extra : [])
     .filter(v => v && v.title && v.videoUrl)
     .map(v => `<figure><video controls preload="none" ${v.poster ? `poster="${escHtml(v.poster)}"` : ""}><source src="${escHtml(v.videoUrl)}"></video><figcaption><strong>${escHtml(v.title)}</strong><span>${escHtml(v.category || "UGC Reel")}</span></figcaption></figure>`);
@@ -126,7 +250,8 @@ function startShowcaseGlide(){
   if (showcaseStarted) return;
   showcaseStarted = true;
   const track = document.getElementById("showcaseTrack");
-  track.innerHTML += track.innerHTML.replaceAll("<video", '<video tabindex="-1" aria-hidden="true" data-clone="1"'); // seamless second half
+  track.innerHTML += track.innerHTML.replaceAll("<video", '<video tabindex="-1" aria-hidden="true" data-clone="1"')
+    .replaceAll('<a class="yt-thumb"', '<a tabindex="-1" aria-hidden="true" class="yt-thumb"'); // seamless second half
   if (reduced) return;
   let x = 0, paused = false;
   const half = () => track.scrollWidth / 2;
@@ -150,13 +275,35 @@ function startShowcaseGlide(){
     .finally(() => { clearTimeout(timer); startShowcaseGlide(); });
 })();
 
-/* Flowchart: steps light up in turn, progress line fills with them */
+/* Flowchart: steps light up in turn, progress line fills with them.
+   Starts when the section scrolls into view; loops continuously. */
 (function(){
   const steps = document.querySelectorAll(".flow-step"), fill = document.getElementById("flowFill");
-  let i = 0;
-  function tick(){ steps.forEach((s,k)=>s.classList.toggle("on", k <= i));
-    fill.style.width = ((i + 1) / steps.length) * 100 + "%"; i = (i + 1) % steps.length; }
-  tick(); if (!reduced) setInterval(tick, 2100);
+  if (!steps.length || !fill) return;
+  if (reduced) { steps.forEach(s=>s.classList.add("on")); fill.style.width = "100%"; return; }
+  let i = 0, timer = null;
+  function tick(){
+    steps.forEach((s,k)=>{ s.classList.toggle("on", k <= i); s.classList.toggle("current", k === i); });
+    fill.style.width = ((i + 1) / steps.length) * 100 + "%";
+    i = (i + 1) % steps.length;
+  }
+  function start(){ if (!timer) { tick(); timer = setInterval(tick, 1600); } }
+  function stop(){ clearInterval(timer); timer = null; }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop()), { threshold: 0.15 })
+      .observe(document.getElementById("flow"));
+  } else start();
+})();
+
+/* Efficiency: background videos play only while on screen. */
+(function(){
+  const vids = document.querySelectorAll(".hero-video,.band-video");
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { const pr = e.target.play(); if (pr) pr.catch(()=>{}); }
+    else e.target.pause();
+  }), { threshold: 0.05 });
+  vids.forEach(v => io.observe(v));
 })();
 
 /* Testimonial slider */

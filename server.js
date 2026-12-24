@@ -398,7 +398,7 @@ function serveStatic(req, res, url) {
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
       "X-Frame-Options": "SAMEORIGIN",
-      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=86400",
+      "Cache-Control": ext === ".html" ? "no-cache" : "public, max-age=604800",
     };
     if (pathname.startsWith("/admin") || pathname === "/js/admin.js" || pathname === "/js/admin-login.js" || pathname === "/css/admin.css") {
       headers["Cache-Control"] = "no-store";
