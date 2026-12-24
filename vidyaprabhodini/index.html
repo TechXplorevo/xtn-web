@@ -175,10 +175,11 @@ section[id]{scroll-margin-top:92px}
 /* Hero */
 .hero{background:var(--pale)}
 .hero-in{
-  display:grid;grid-template-columns:minmax(350px,.86fr) minmax(0,1.14fr);
+  display:grid;grid-template-columns:minmax(0,1.14fr) minmax(350px,.86fr);
   align-items:start;gap:48px;padding-top:48px;padding-bottom:52px;
 }
-.hero-copy{padding-top:10px}
+.hero-copy{padding-top:10px;order:1}
+.hero-card{order:2}
 .hero h1{
   max-width:640px;margin:16px 0 0;padding-bottom:.24em;color:var(--navy);
   font-family:"Tiro Devanagari Marathi",Georgia,"Times New Roman",serif;
@@ -225,7 +226,7 @@ section[id]{scroll-margin-top:92px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero-actions .btn{min-height:48px;padding-left:22px;padding-right:22px}
 .hero-card{
-  width:100%;max-width:448px;justify-self:start;overflow:hidden;
+  width:100%;max-width:448px;justify-self:end;overflow:hidden;
   display:flex;flex-direction:column;border-radius:24px;
   box-shadow:0 24px 48px rgba(15,23,43,.14),0 4px 14px rgba(15,23,43,.06);
 }
@@ -538,11 +539,13 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
 .icon-circle{transition:transform .25s ease}
 .contact-card:hover .icon-circle,.why-card:hover .icon-circle{transform:scale(1.08)}
 
-/* Founder section: photo left, text right */
-.founder-panel{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+/* Founder section: text left, photo right */
+.founder-panel{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}
+.founder-text{order:1}
+.founder-photo-card{order:2}
 .founder-panel .founder-quote{margin-top:18px;font-size:clamp(19px,2.4vw,23px)}
 .founder-photo-card{
-  width:100%;max-width:420px;justify-self:start;overflow:hidden;background:#fff;
+  width:100%;max-width:420px;justify-self:end;overflow:hidden;background:#fff;
   border:1px solid var(--border);border-radius:24px;
   box-shadow:0 24px 48px rgba(15,23,43,.14),0 4px 14px rgba(15,23,43,.06);
 }
@@ -555,13 +558,13 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
 
 @media (max-width:1020px){
   .main-nav{display:none}
-  .hero-in{grid-template-columns:minmax(320px,.9fr) minmax(0,1fr);gap:40px}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:40px}
   .contact-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:860px){
   .section{padding:42px 0}
   .hero-in{grid-template-columns:1fr;gap:26px;padding-top:36px;padding-bottom:40px}
-  .hero-card{max-width:448px;justify-self:start}
+  .hero-card{max-width:448px;justify-self:end}
   .hero-copy{padding-top:0}
   .founder-photo-card{max-width:420px}
   .course-grid,.student-card{grid-template-columns:1fr}
@@ -595,8 +598,8 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
   .hero h1{font-size:32px;margin-top:14px}
   #backTop{bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .hero-actions .btn{flex:1 1 150px;padding-left:14px;padding-right:14px}
-  /* Founder card compact on mobile: photo left, name plate right, text below. */
-  .hero-card{flex-direction:row;max-width:none;width:100%}
+  /* Founder card compact on mobile: name plate left, photo right, below the text. */
+  .hero-card{flex-direction:row-reverse;max-width:none;width:100%}
   .hero-photo{width:132px;flex:none;aspect-ratio:1/1.1}
   .hero-card-body{
     flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;
@@ -620,7 +623,7 @@ html:not(.js) .student-head h2::after{transform:translateX(-50%) scaleX(1)}
   .video-muted{top:10px;right:10px}
   .video-duration{left:10px;bottom:10px}
   .founder-panel{padding:24px 18px;gap:18px}
-  .founder-photo-card{display:flex;max-width:none;width:100%}
+  .founder-photo-card{display:flex;flex-direction:row-reverse;max-width:none;width:100%}
   .founder-photo-card img{width:132px;flex:none;aspect-ratio:1/1.1}
   .founder-plate{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:14px 16px}
   .founder-plate .hero-card-name{font-size:17px}
