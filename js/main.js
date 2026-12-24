@@ -199,6 +199,7 @@ function renderClients(extra = []) {
   const cards = CLIENTS.concat(added).map(clientCard).join("");
   /* Duplicated once for the seamless left-to-right glide (CSS clientsGlide). */
   document.getElementById("clientsRow").innerHTML = cards + cards.replaceAll("<a ", '<a tabindex="-1" aria-hidden="true" ');
+  const row = document.getElementById("clientsRow"); row.dataset.duplicated = "1"; glideTrack(row, 0.6);
 }
 /* "Our Clients" renders ONCE — in the band at the top of the page.
    Admin-added clients are loaded from the VPS CMS API below when available. */
@@ -248,27 +249,50 @@ addEventListener("scroll", () => {
 
 /* Showcase glide: gentle continuous left-to-right drift, seamless loop.
    Pauses on hover/focus/touch; only one video plays at a time. */
-let showcaseStarted = false;
+/* Auto-glide + finger/mouse drag with momentum: clients, UGC, YouTube */
 function glideTrack(track, speed){
   if (!track || track.dataset.glide) return;
   track.dataset.glide = "1";
-  track.innerHTML += track.innerHTML.replaceAll("<video", '<video tabindex="-1" aria-hidden="true" data-clone="1"')
-    .replaceAll('<a class="yt-thumb"', '<a tabindex="-1" aria-hidden="true" class="yt-thumb"'); // seamless second half
-  let x = 0, paused = false;
+  if (!track.dataset.duplicated) {
+    track.innerHTML += track.innerHTML.replaceAll("<video", '<video tabindex="-1" aria-hidden="true" data-clone="1"')
+      .replaceAll('<a class="yt-thumb"', '<a tabindex="-1" aria-hidden="true" class="yt-thumb"');
+    track.dataset.duplicated = "1";
+  }
+  let x = 0, vel = 0, paused = false, dragging = false, lastX = 0, moved = 0;
   const half = () => track.scrollWidth / 2;
+  const wrap = () => { const h = half(); if (h > 0) { while (x <= -h) x += h; while (x > 0) x -= h; } };
   track.addEventListener("mouseenter", ()=>paused=true);
-  track.addEventListener("mouseleave", ()=>paused=false);
-  track.addEventListener("touchstart", ()=>paused=true, { passive:true });
+  track.addEventListener("mouseleave", ()=>{ paused=false; dragging=false; });
   track.addEventListener("focusin",  ()=>paused=true);
   track.addEventListener("focusout", ()=>paused=false);
-  (function step(){ if (!paused) { x -= speed; if (-x >= half()) x = 0; track.style.transform = `translateX(${x}px)`; } requestAnimationFrame(step); })();
+  track.addEventListener("dragstart", e => e.preventDefault());
+  track.addEventListener("pointerdown", e => { dragging = true; moved = 0; lastX = e.clientX; vel = 0; });
+  track.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX; lastX = e.clientX;
+    x += dx; vel = dx; moved += Math.abs(dx); wrap();
+    track.style.transform = `translateX(${x}px)`;
+  });
+  const endDrag = () => { dragging = false; };
+  track.addEventListener("pointerup", endDrag);
+  track.addEventListener("pointercancel", endDrag);
+  track.addEventListener("click", e => { if (moved > 8) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  (function step(){
+    if (!dragging) {
+      if (Math.abs(vel) > 0.3) { x += vel; vel *= 0.95; }
+      else if (!paused) x -= speed;
+      wrap(); track.style.transform = `translateX(${x}px)`;
+    }
+    requestAnimationFrame(step);
+  })();
   track.addEventListener("play", e => track.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); }), true);
 }
+let showcaseStarted = false;
 function startShowcaseGlide(){
   if (showcaseStarted) return;
   showcaseStarted = true;
-  glideTrack(document.getElementById("showcaseTrack"), 0.45); // Instagram UGC portion
-  glideTrack(document.getElementById("ytTrack"), 0.55);       // YouTube portion
+  glideTrack(document.getElementById("showcaseTrack"), 0.45);
+  glideTrack(document.getElementById("ytTrack"), 0.55);
 }
 /* Load admin-added client logos / UGC from the VPS server. On static hosting
    (for example GitHub Pages) this request simply falls back to built-in content. */

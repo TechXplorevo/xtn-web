@@ -483,3 +483,9 @@ img,video{max-width:100%}
   .photo img{height:180px}
   .stack-head img{height:84px}
 }
+
+/* Draggable strips: finger/mouse swipe + auto slide */
+.clients-row{animation:none}
+.clients-row,.showcase-track{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.clients-row:active,.showcase-track:active{cursor:grabbing}
+.clients-row img,.showcase-track img,.showcase-track video{-webkit-user-drag:none}

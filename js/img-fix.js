@@ -8,7 +8,7 @@
 (function () {
   if (!/\.github\.io$/.test(location.hostname)) return;
   var s = document.createElement("script");
-  s.src = "assets/img-data.js";
+  s.src = /team\.html$/.test(location.pathname) ? "assets/team-data.js" : "assets/img-data.js";
   s.onload = function () {
     var D = window.IMG_DATA || {};
     function fixImg(im) { var k = im.getAttribute("src"); if (k && D[k]) im.src = D[k]; }
