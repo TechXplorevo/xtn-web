@@ -214,11 +214,14 @@ renderClients();
 const hostedSrc = f => f.startsWith("client-reel")
   ? `https://harshu-graphics.netlify.app/client-reels/${f}.mp4`
   : `https://harshu-graphics.netlify.app/films/${f}.mp4`;
+function renderYtVideos() {
+  document.getElementById("ytTrack").innerHTML = YT_VIDEOS.map(([id,t,c]) =>
+    `<figure class="yt-card"><a class="yt-thumb" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" aria-label="Watch ${escHtml(t)}"><img loading="lazy" decoding="async" src="https://drive.google.com/thumbnail?id=${id}&sz=w640" alt="${escHtml(t)} thumbnail"><span class="yt-play"><i>▶</i></span></a><figcaption><strong>${escHtml(t)}</strong><span>${escHtml(c)}</span></figcaption></figure>`).join("");
+}
+renderYtVideos();
 function renderVideos(extra = []) {
-  const yt = YT_VIDEOS.map(([id,t,c]) =>
-    `<figure class="yt-card"><a class="yt-thumb" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" aria-label="Watch ${escHtml(t)}"><img loading="lazy" decoding="async" src="https://drive.google.com/thumbnail?id=${id}&sz=w640" alt="${escHtml(t)} thumbnail"><span class="yt-play"><i>▶</i></span></a><figcaption><strong>${escHtml(t)}</strong><span>${escHtml(c)}</span></figcaption></figure>`);
-  const builtIn = yt.concat(VIDEOS.map(([f,p,t,c]) =>
-    `<figure><video controls preload="none" poster="${p}"><source src="assets/ugc/${f}.mp4" type="video/mp4"><source src="${hostedSrc(f)}" type="video/mp4"></video><figcaption><strong>${t}</strong><span>${c}</span></figcaption></figure>`));
+  const builtIn = VIDEOS.map(([f,p,t,c]) =>
+    `<figure><video controls preload="none" poster="${p}"><source src="assets/ugc/${f}.mp4" type="video/mp4"><source src="${hostedSrc(f)}" type="video/mp4"></video><figcaption><strong>${t}</strong><span>${c}</span></figcaption></figure>`);
   const added = (Array.isArray(extra) ? extra : [])
     .filter(v => v && v.title && v.videoUrl)
     .map(v => `<figure><video controls preload="none" ${v.poster ? `poster="${escHtml(v.poster)}"` : ""}><source src="${escHtml(v.videoUrl)}"></video><figcaption><strong>${escHtml(v.title)}</strong><span>${escHtml(v.category || "UGC Reel")}</span></figcaption></figure>`);
@@ -246,13 +249,11 @@ addEventListener("scroll", () => {
 /* Showcase glide: gentle continuous left-to-right drift, seamless loop.
    Pauses on hover/focus/touch; only one video plays at a time. */
 let showcaseStarted = false;
-function startShowcaseGlide(){
-  if (showcaseStarted) return;
-  showcaseStarted = true;
-  const track = document.getElementById("showcaseTrack");
+function glideTrack(track, speed){
+  if (!track || track.dataset.glide) return;
+  track.dataset.glide = "1";
   track.innerHTML += track.innerHTML.replaceAll("<video", '<video tabindex="-1" aria-hidden="true" data-clone="1"')
     .replaceAll('<a class="yt-thumb"', '<a tabindex="-1" aria-hidden="true" class="yt-thumb"'); // seamless second half
-  if (reduced) return;
   let x = 0, paused = false;
   const half = () => track.scrollWidth / 2;
   track.addEventListener("mouseenter", ()=>paused=true);
@@ -260,8 +261,14 @@ function startShowcaseGlide(){
   track.addEventListener("touchstart", ()=>paused=true, { passive:true });
   track.addEventListener("focusin",  ()=>paused=true);
   track.addEventListener("focusout", ()=>paused=false);
-  (function step(){ if (!paused) { x -= 0.45; if (-x >= half()) x = 0; track.style.transform = `translateX(${x}px)`; } requestAnimationFrame(step); })();
+  (function step(){ if (!paused) { x -= speed; if (-x >= half()) x = 0; track.style.transform = `translateX(${x}px)`; } requestAnimationFrame(step); })();
   track.addEventListener("play", e => track.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); }), true);
+}
+function startShowcaseGlide(){
+  if (showcaseStarted) return;
+  showcaseStarted = true;
+  glideTrack(document.getElementById("showcaseTrack"), 0.45); // Instagram UGC portion
+  glideTrack(document.getElementById("ytTrack"), 0.55);       // YouTube portion
 }
 /* Load admin-added client logos / UGC from the VPS server. On static hosting
    (for example GitHub Pages) this request simply falls back to built-in content. */

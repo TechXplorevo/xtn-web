@@ -52,10 +52,9 @@ img{max-width:100%}
 .band-label{letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:var(--muted);margin-bottom:14px;font-weight:600}
 /* Smooth left-to-right glide (duplicated set, seamless loop, pauses on hover) */
 .clients-viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.clients-row{display:flex;flex-wrap:nowrap;width:max-content;animation:clientsGlide 42s linear infinite;will-change:transform}
+.clients-row{display:flex;flex-wrap:nowrap;width:max-content;animation:clientsGlide 26s linear infinite;will-change:transform}
 .clients-viewport:hover .clients-row,.clients-viewport:focus-within .clients-row{animation-play-state:paused}
-@keyframes clientsGlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.clients-row{animation:none}}
+@keyframes clientsGlide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .clients-row a,.clients-row .client-static{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);background:#fff;min-width:118px;margin-right:18px;transition:.25s}
 .clients-row a:hover{transform:translateY(-3px);border-color:var(--blue)}
 .clients-row img{width:96px;height:64px;object-fit:contain}
@@ -132,6 +131,7 @@ img{max-width:100%}
 .yt-play{position:absolute;inset:0;display:grid;place-items:center}
 .yt-play i{width:58px;height:40px;border-radius:10px;background:rgba(220,0,0,.92);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1rem;transition:transform .25s}
 .yt-thumb:hover .yt-play i{transform:scale(1.12)}
+.showcase-sub{font-size:1.15rem;color:var(--ink);margin:26px 0 14px}
 .showcase-more{font-weight:700;color:var(--ink);margin-bottom:12px}
 .showcase-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
@@ -274,7 +274,7 @@ footer{background:#000;color:#c6c6c6;padding:52px 5vw 0;line-height:1.75}
   .hero-actions .btn{text-align:center;padding:.9rem 1rem}
   .section-head h2,.ai-head h2{font-size:1.55rem;line-height:1.2}
   .lead-text{font-size:1rem}
-  .clients-row{animation-duration:30s}
+  .clients-row{animation-duration:20s}
   .badges-row img{height:52px}
   .svc-card{padding:22px 20px}
   .flow{gap:14px}
